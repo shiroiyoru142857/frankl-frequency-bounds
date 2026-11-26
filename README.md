@@ -4,15 +4,18 @@ This research repository studies when two specified coordinates of a finite unio
 
 ## Main manuscript
 
-The paper gives a rank condition under which adjoining a marked member embeds the double-avoiding ideal into the double-containing cell. It characterizes equality by two conditions on generators. When the marked member is a two-element set with a unique proper submember, upper sets parametrize all equality families. In the rank-three example with parameter `b`, the labeled count is `3^b + 2^(b+1) + 2`. [Editable manuscript](papers/prescribed_pair_frequencies.tex)
+The paper gives a rank condition under which adjoining a marked member embeds the double-avoiding ideal into the double-containing cell. It characterizes equality by two conditions on generators. When the marked member is a two-element set with a unique proper submember, upper sets parametrize all equality families. In the rank-three example with parameter `b`, the labeled count is `3^b + 2^(b+1) + 2`. [Read the paper](papers/prescribed_pair_frequencies.pdf) · [Editable LaTeX](papers/prescribed_pair_frequencies.tex)
+
+Section 6 allows one additional chain step at any exterior rank. If a trace fiber is multiple, a coordinate varying within it belongs to the top of every multiple fiber. A containment condition then lets that coordinate replace one of the original marks to recover a strict majority. The section also gives the optimal bound for retaining the original pair with any number of extra steps. At height six its frequency margin can already be arbitrarily negative. The case of two maximum-frequency marks illustrates the remaining obstruction.
 
 Run the finite checks with Python 3.10 or later. They use only the standard library.
 
 ```sh
 python checks/check_pair.py
+python checks/check_slack.py
 ```
 
-The check enumerates 19, 45, 115 and 309 upper sets at `b = 2, 3, 4, 5`. It also tests a Fano-plane exterior, equality examples with hidden coordinates, and two examples where the strict frequency margin fails. The general statements are proved in the manuscript.
+The first check enumerates 19, 45, 115 and 309 upper sets at `b = 2, 3, 4, 5`. It also tests a Fano-plane exterior, equality examples with hidden coordinates, and two examples where the strict frequency margin fails. The second check tests 80 sharp examples and 144 further sampled families, including 766 checks of the coordinate switch. The general statements are proved in the manuscript.
 
 ## Height five and attribution
 

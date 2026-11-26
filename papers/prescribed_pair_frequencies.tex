@@ -33,8 +33,10 @@ ideal gives an exact formula for the surplus and a generator test for
 equality. For a marked two-element member with a unique predecessor,
 we classify all equality families by upper sets without a height assumption.
 A rank-three specialization gives \(3^b+2^{b+1}+2\) labeled equality
-families on the same marked ground. Examples show what can fail when
-one generator or the height bound is relaxed.
+families on the same marked ground. With one extra height step, a
+coordinate varying within a trace fiber can replace one of the two marks
+under a containment condition. A sharp bound shows the original pair's
+margin can be arbitrarily negative already at height six.
 \end{abstract}
 
 \section{Two specified coordinates}
@@ -310,6 +312,118 @@ depth one. A maximal chain through that lift gains one step, and no
 chain gains more. Height is six and the margin is again zero. Both
 examples are separating.
 
+\section{One more step and a change of marked coordinate}
+Keep the notation and the unit-increment assumption \eqref{eq:unit},
+but allow \(h(\F)\le r+3\), for any \(r\). In this section assume no
+original double avoider lies inside \(Q\); equivalently the empty trace
+in \(\HH\) consists of the formal bottom alone. This holds, for example,
+if \(A\) is the unique proper submember of \(Q\). For every attained
+trace \(E\), let \(M_E\) be the union of its double-avoiding fiber
+(in \(\HH\)). Call the fiber multiple if it has at least two rows.
+
+\begin{lemma}\label{lem:absorb}
+If the fiber at \(E\) is multiple then for every \(X\in\HH\),
+\[
+             M_E\cup X=M_{E\cup\tr X}.
+\]
+Every coordinate that varies within any fiber belongs to \(M_E\)
+for every multiple fiber \(E\).
+\end{lemma}
+\begin{proof}
+The two chain estimates give
+\(\rho(\tr X)\le d(X)\le\rho(\tr X)+1\).
+A multiple fiber therefore has height two, and its top has depth
+\(\rho(E)+1\). From \(M_E\) adjoin the generators of \(X\) in succession.
+The number of strict steps is at least
+\(\rho(E\cup\tr X)-\rho(E)\) by \eqref{eq:unit}.
+The result has the largest allowed depth at the new trace, so is its
+fiber top. If \(z\in M_F\setm Y\) for a row \(Y\) of trace \(F\), the
+absorption formula gives \(M_E\cup Y=M_E\cup M_F\), forcing \(z\in M_E\).
+\end{proof}
+
+\begin{theorem}[Changing one mark]\label{th:switch}
+If there is no multiple fiber, the original pair has frequency sum
+at least \(m+1\). Otherwise choose any \(z\) varying in a fiber.
+If every double-containing row contains \(z\), then for some
+\(w\in\{a,j\}\) one has \(f(z)+f(w)\ge m+1\).
+In particular some coordinate is a strict majority whenever all
+double-containing rows contain \(Q\). This holds at every exterior rank.
+\end{theorem}
+\begin{proof}
+The injective case follows by adjoining \(Q\). In a multiple fiber,
+two distinct proper rows must join to the top by height two. Its top
+contains \(z\) by Lemma~\ref{lem:absorb}, so at most one row in the fiber
+can omit \(z\). A singleton fiber also has at most one such row. Hence
+at most \(|\LL|-1\) actual double avoiders miss \(z\).
+
+All rows containing both marks contain \(z\) by assumption. If an
+\(a\)-row and a \(j\)-row both missed \(z\), their union would violate
+that assumption. Thus one mark, say \(a\) after relabeling, implies
+\(z\). For the pair \(z,j\), its double avoiders must be double avoiders
+of the original pair missing \(z\). Its double-containing cell contains
+all \(|\LL|\) rows above \(Q\), because \(z\in Q\setm\{a,j\}\) (rows
+of the same trace and mask differ only there). Subtract the cell counts.
+\end{proof}
+
+In any family satisfying these local hypotheses and lacking a strict
+majority, the multiple fibers must therefore exist. Every one of their
+varying coordinates must be omitted by some original double-containing
+row. This is a simultaneous necessary condition on the exceptional rows.
+We have no argument forcing a suitable graded interval and unit
+increments in every smallest counterexample, or eliminating all of
+these exceptional rows.
+
+There is a simple limitation when choosing the two marks. Let
+\(K(x)\) be the intersection of the rows containing \(x\). Then
+\[
+ \bigcap_{R\supseteq\{a,j\},\,R\in\F}R=K(a)\cup K(j).
+\]
+Indeed a coordinate outside the right side is missed by an \(a\)-row
+and a \(j\)-row, hence by their union. Thus the hypothesis that all
+double-containing rows contain \(Q\) amounts to \(Q=K(a)\cup K(j)\).
+In a separating family a coordinate of maximum frequency has
+\(K(x)=\{x\}\): an additional forced label has at least that frequency,
+and equality makes the two columns identical. In particular the
+containment hypothesis cannot hold for a larger \(Q\) with two
+maximum-frequency marks. In this case every hidden coordinate has
+an exceptional row; their number and overlap, rather than their mere
+existence, must enter any argument along these lines.
+
+\subsection{The optimal bound for keeping the original marks}
+More generally let \(s\ge0\) be an integer and \(h(\F)\le r+2+s\).
+Put \(k=|Q\setm\{a,j\}|\) and \(V(k,s)=\sum_{i=0}^{\min(k,s)}\binom{k}{i}\).
+The same chain bounds put the depth of each row in a fixed fiber in
+the interval \([\rho(E),\rho(E)+s]\). Its height is at most \(s+1\).
+With exterior trace and marks fixed it is a union-closed system on
+at most \(k\) other coordinates. Bouchard's bounded-length cardinality
+theorem \cite{size} gives at most \(V(k,s)\) rows. The bound also covers
+singleton or empty fibers. Since the empty trace has no actual avoider,
+\begin{equation}\label{eq:slack}
+ f(a)+f(j)-m\ \ge\ |\LL|-(|\LL|-1)V(k,s).
+\end{equation}
+
+This bound is attained simultaneously in all nonempty fibers. Take a
+geometric exterior \(\LL\) of positive rank represented by unions,
+and disjoint hidden labels \(Z\), \(|Z|=k\). Include the mixed rows
+\(Z\cup\{a\}\cup E\) and double-containing rows \(Z\cup\{a,j\}\cup E\)
+for all \(E\in\LL\). For each \(E\ne\botset\) include exactly the avoiders
+\(E\cup(Z\setm I)\) with \(|I|\le s\). Unions of two avoiders intersect
+their omissions; all other unions lie in the prescribed layers.
+Every avoiding generator has atom trace: at a nonatom, join atom
+representatives with the same \(I\). The exterior rank plus the number
+of marks plus \(\min(k,s)-|I|\), with \(I=\botset\) on marked rows,
+strictly increases up any nonempty chain. A chain attaining
+\(r+2+\min(k,s)\) starts at an atom with maximal omission, follows
+an exterior flag, fills the omissions one by one, then adds both marks
+successively. This proves the height assertion and equality in
+\eqref{eq:slack} by direct counting.
+
+Already with rank three and \(s=1\), the original pair's margin is
+\(1-k(|\LL|-1)\), unbounded below at fixed exterior. The two marked
+frequencies stay \(2|\LL|\) and \(|\LL|\) while the family grows.
+Theorem~\ref{th:switch} still supplies a majority in that example.
+Thus switching coordinates is essential to extending this argument.
+
 \section{Relation to earlier work}
 The two-element injection and identity \eqref{eq:cells} are elementary.
 Tian uses the four cells for a critical pair and develops matching
@@ -335,6 +449,8 @@ literature check located no identical statement in these sources.
 Priority and independent review are outstanding.
 
 \begin{thebibliography}{9}\small
+\bibitem{size} C. Bouchard, \emph{An upper bound for union-closed family
+size}, \href{https://arxiv.org/abs/2511.10608}{arXiv:2511.10608} (2025).
 \bibitem{bouchard} C. Bouchard, \emph{An averaging result for union-closed
 families of sets}, \href{https://arxiv.org/abs/2509.12537}{arXiv:2509.12537} (2025).
 \bibitem{czedli} G. Cz\'edli and E.\,T. Schmidt, \emph{Frankl's conjecture
