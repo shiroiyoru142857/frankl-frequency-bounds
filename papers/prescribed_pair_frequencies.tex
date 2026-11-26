@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\II}{\mathcal I}
+\newcommand{\tr}{\tau}
+\newcommand{\setm}{\setminus}
+\newcommand{\botset}{\varnothing}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries Prescribed pair frequencies in union-closed families\\[3pt]
+  \large Exterior ranks and the structure of equality}
+\author{}\date{Research manuscript \(\cdot\) 26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(a,j\) be two specified coordinates in a finite union-closed family
+of nonempty sets. We give a sufficient condition for
+\(f(a)+f(j)\geq|\F|+1\) in terms of ranks above a member containing both.
+The condition works at arbitrary height when adjoining an avoiding
+generator raises exterior rank by at most one and the interval uses all
+but two available steps. At height five a separate criterion admits generators
+with exterior ranks two and three. An embedding of the double-avoiding
+ideal gives an exact formula for the surplus and a generator test for
+equality. For a marked two-element member with a unique predecessor,
+we classify all equality families by upper sets without a height assumption.
+A rank-three specialization gives \(3^b+2^{b+1}+2\) labeled equality
+families on the same marked ground. Examples show what can fail when
+one generator or the height bound is relaxed.
+\end{abstract}
+
+\section{Two specified coordinates}
+Write \(U=\bigcup\F\), \(m=|\F|\), and \(f(x)=|\{R\in\F:x\in R\}|\).
+All families are finite, nonempty, union-closed, and omit the empty set
+unless a bottom is explicitly adjoined. Height counts \emph{members}
+of a longest strict inclusion chain. The four-cell identity is
+\begin{equation}\label{eq:cells}
+ f(a)+f(j)-m = N_{11}-N_{00},
+\end{equation}
+where the subscripts specify presence of the two marked coordinates.
+When \(\{a,j\}\in\F\), adjoining this set to a double avoider is
+injective, and \(\{a,j\}\) itself is an additional double-containing
+row. When the available member \(Q\) contains other coordinates,
+union with \(Q\) can identify distinct avoiders. We ask when exterior
+ranks prevent these identifications and when the resulting bound is exact.
+
+Choose members \(A\subsetneq Q\) with \(a\in A\), \(j\in Q\setm A\).
+Put \(D=U\setm Q\), and write
+\[
+ \tr R=R\setm Q,\quad
+ \LL=\{E\subseteq D:Q\cup E\in\F\},\quad
+ \HH=\{\botset\}\cup\{R\in\F:R\cap\{a,j\}=\botset\}.
+\]
+The exterior lattice \(\LL\) contains the empty trace and \(D\).
+It is closed under unions. The meet is the union of the common lower
+bounds. Every original row has trace in \(\LL\). A \emph{generator}
+is a nonempty member which is not a union of two strictly smaller
+members. Every member is a union of generators contained in it.
+The generators of \(\HH\) are exactly the original generators avoiding both marks.
+
+\section{An embedding from a rank bound}
+Suppose \(\LL\) is graded of rank \(r\), with rank function \(\rho\).
+Ranks in a lattice with bottom count strict \emph{steps} from bottom.
+For \(R\in\F\cup\{\botset\}\), let \(d(R)\) be the longest chain length
+in steps from the adjoined bottom to \(R\). The original family need
+not be graded or separating.
+
+\begin{lemma}[Two strict extensions]\label{lem:upper}
+If \(h(\F)\leq r+2\), then \(d(X)\leq\rho(\tr X)\) for every \(X\in\HH\).
+If the reverse inequality holds throughout \(\HH\), the trace map
+is a join-preserving order embedding of \(\HH\) into \(\LL\).
+\end{lemma}
+\begin{proof}
+Append \(X\cup A\) and \(X\cup Q\) to a longest chain ending at \(X\).
+The strict steps add \(a\) and \(j\), respectively. Above the latter
+row there are another \(r-\rho(\tr X)\) strict steps, from a saturated
+chain in \(\LL\). Thus \(d(X)+2+r-\rho(\tr X)\leq h(\F)\).
+This also works for the formal bottom.
+If ranks agree, a strict comparison within one trace fiber is impossible.
+Two incomparable rows of the same trace would join to a strictly larger
+row of that trace. Hence the map is injective, and it reflects order
+by taking unions.
+\end{proof}
+
+\begin{theorem}[Unit rank increments]\label{th:unit}
+Assume \(h(\F)\leq r+2\). Suppose that for each avoiding generator \(G\)
+and each \(E\in\tr(\HH)\),
+\begin{equation}\label{eq:unit}
+ \rho(E\cup\tr G)\leq \rho(E)+1 .
+\end{equation}
+Then the trace map embeds \(\HH\) into \(\LL\) and
+\(f(a)+f(j)\geq m+1\). In particular, the conclusion holds if
+\(\LL\) is geometric and every avoiding generator has an atom as its trace.
+\end{theorem}
+\begin{proof}
+Write \(X\in\HH\) as a union of avoiding generators and form partial
+unions starting at bottom. Every unit of exterior rank requires at
+least one strict original step by \eqref{eq:unit}. Telescoping gives
+\(d(X)\geq\rho(\tr X)\). Apply Lemma~\ref{lem:upper}.
+All \(Q\cup\tr X\), including \(Q\) at the bottom, contain both marks.
+There are \(N_{00}+1\) such distinct rows. Now use \eqref{eq:cells}.
+In a finite geometric lattice (an atomistic upper semimodular lattice),
+joining an atom raises rank by at most one, by the covering law.
+\end{proof}
+
+\begin{theorem}[A height-five generator test]\label{th:three}
+Suppose \(r=3\) and \(h(\F)\leq5\). The equalities
+\(d(X)=\rho(\tr X)\) for all \(X\in\HH\) hold if and only if both
+of the following tests pass.
+\begin{enumerate}
+\item Each avoiding generator \(G\) satisfies \(d(G)\geq\rho(\tr G)\).
+\item If two avoiding generators have rank-one traces whose union has
+rank three, their original union has \(d\geq3\).
+\end{enumerate}
+Under these tests the conclusion of Theorem~\ref{th:unit} holds. The
+second test is automatic in a geometric lattice.
+\end{theorem}
+\begin{proof}
+Necessity follows by applying the equalities to the listed rows. For
+sufficiency let \(k=\rho(\tr X)>0\) and decompose \(X\) into generators.
+If a constituent has trace rank \(k\), the first test gives \(d(X)\geq k\).
+If a constituent has trace rank \(k-1\), the union must strictly enlarge
+it, giving the same bound. For \(k=1\) at least one constituent has
+nonempty trace. The only case left has \(k=3\) with positive constituent
+traces all of rank one. Take an inclusion-minimal sublist whose traces
+span \(\tr X\). Two constituents are handled by the second test.
+Three or more give at least three strict steps by successive unions,
+since an irredundant sublist increases at each step. The empty trace
+is covered by Lemma~\ref{lem:upper}. Apply that lemma again.
+\end{proof}
+
+\section{The rank-three exterior}
+Fix \(p\notin B\), \(b=|B|\geq2\), and put
+\[
+ \mathcal S_b=\{\botset,B\}\cup\{B\setm\{i\}:i\in B\},\qquad
+ \LL_b=\{Z\cup P: Z\in\mathcal S_b,\ P\in\{\botset,\{p\}\}\}.
+\]
+This is the product of a rank-two lattice with \(b\) atoms and a
+two-element chain. It is geometric of rank three. The restriction in
+the preceding working manuscript (Theorem 41.7) was \(D=B\cup\{p\}\),
+\(\LL_b\subseteq\LL\), and every avoiding generator of trace
+\(\{p\}\) or \(B\setm\{i\}\). In fact \(\LL=\LL_b\) under the
+height bound. A further trace would have a nonempty \(B\)-part \(S\)
+strictly inside some \(B\setm\{i\}\). Without \(p\), the exterior contains
+\(\botset<S<B\setm\{i\}<B<D\). With \(p\), it contains
+\(\botset<\{p\}<\{p\}\cup S<\{p\}\cup(B\setm\{i\})<D\).
+Lifting these five traces above \(Q\) and prepending \(A\) contradicts
+height five. Theorem~\ref{th:unit} recovers the earlier inequality
+without separation. Theorem~\ref{th:three} also allows rank-two and
+rank-three traces when their generators reach the corresponding depth.
+
+For an instance of this relaxation, take \(Q=\{a,j\}\), include
+\(Q\cup E\) and \(\{a\}\cup E\) for all \(E\in\LL_b\), and take just
+\(B\setm\{i\}\) and \(B\) as double avoiders, for one fixed \(i\).
+This is union-closed and lies in a product of lengths two and three
+after adjoining bottom. The row \(B\) is an avoiding generator of
+trace rank two and has depth two.
+
+The exterior lattice can also change. Take the flats of the Fano plane,
+representing each flat \(V\) by the set of lines not containing \(V\).
+These sets represent joins by unions: a line contains the span of two
+flats exactly when it contains both. They distinguish flats, since each
+flat is the intersection of the lines containing it (with the empty
+intersection interpreted as the whole plane). Every line has three
+points, whereas \(\LL_b\) has two-point lines. The equality construction
+below realizes this exterior. Boolean exteriors of rank \(r\) likewise
+give examples of height \(r+2\) for every \(r\geq1\).
+
+\section{Exact surplus and equality}
+Let \(\JJ\) denote all original generators, and let \(\JJ_0\) denote the
+ones avoiding both marks. Write \(C\) for the number of rows containing
+both marks and missing at least one element of \(Q\).
+\begin{proposition}\label{prop:eq}
+Whenever \(\tr\) is injective on \(\HH\),
+\begin{equation}\label{eq:surplus}
+ f(a)+f(j)-m=1+\big|\LL\setm\tr(\HH)\big|+C .
+\end{equation}
+Equality with one holds if and only if both generator conditions hold.
+\begin{enumerate}
+\item Every nonzero join-irreducible of \(\LL\) is the trace of some \(G\in\JJ_0\).
+\item For every \(G,K\in\JJ\) with \(a\in G\) and \(j\in K\), one has
+ \(Q\subseteq G\cup K\). The choices \(G=K\) are included.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The double-containing cell consists of the \(|\LL|\) rows above \(Q\)
+and the \(C\) others. The double-avoiding cell has \(|\tr(\HH)|-1\)
+rows. This proves \eqref{eq:surplus}. The image is generated by the
+traces of \(\JJ_0\) and bottom. It fills a finite lattice exactly when
+every nonzero join-irreducible occurs among those generating traces.
+Each double-containing row contains a supplying generator for each mark.
+Conversely their union is itself double-containing. This proves the
+second test equivalent to \(C=0\).
+\end{proof}
+In \(\LL_b\) the first test amounts to realizing all \(b+1\) atom
+traces. Formula \eqref{eq:surplus} also distinguishes the two ways to
+obtain a margin of two: one missing avoiding trace or one additional
+double-containing row.
+
+\subsection{The marked quotient}
+Suppose equality holds under Proposition~\ref{prop:eq} and \(A\)
+is the unique proper member below \(Q\). Record from a row just its
+exterior trace and its intersection with \(\{a,j\}\). This map commutes
+with union. Its complete image, with the formal bottom, is
+\begin{equation}\label{eq:form}
+ \{E,\ E\cup\{a\},\ E\cup\{a,j\}:E\in\LL\}
+ \ \cup\ \{E\cup\{j\}:E\in\II\},
+\end{equation}
+where \(\II\) is an upper set of \(\LL\) omitting \(\botset\).
+Every \(E\) has an avoiding lift, with bottom used for the empty trace.
+Joining it with \(A\) and with \(Q\) supplies the other two compulsory
+rows in the image. A \(j\)-only row of trace \(E\) can be united with
+an avoiding lift of any \(E'\supseteq E\), so such traces form an upper
+set. None can have empty trace by uniqueness of \(A\).
+The fibers over masks \(00\) and \(11\) have one row for each trace,
+counting bottom. Repetition is possible only over mixed masks.
+
+\begin{theorem}[All equality cases on a two-element marked member]\label{th:form}
+Let \(Q=\{a,j\}\in\F\) and assume \(\{a\}\) is its unique proper
+submember. For every finite union-closed exterior \(\LL\) containing
+\(\botset\), the families attaining \(f(a)+f(j)=m+1\) are exactly
+\eqref{eq:form} with the empty row removed, for all upper sets
+\(\II\subseteq\LL\setm\{\botset\}\). This classification imposes no
+height, separation or generator condition.
+\end{theorem}
+\begin{proof}
+There are no unrecorded internal coordinates and the trace is injective
+on \(\HH\). Hence the quotient is the original family. Conversely the
+first three layers in \eqref{eq:form} are closed under unions. A union
+with an optional row that retains mask \(01\) has exterior in \(\II\)
+by upward closure; other resulting rows lie in the compulsory layers.
+Removing the empty row preserves closure. There are \(|\LL|\) rows
+containing both marks and \(|\LL|-1\) avoiding both. The assumption
+on \(Q\) follows from \(\botset\notin\II\).
+\end{proof}
+\begin{corollary}
+For the fixed labeled exterior \(\LL_b\) there are exactly
+\(3^b+2^{b+1}+2\) equality families in Theorem~\ref{th:form}.
+Their sizes attain every integer from \(6b+11\) through \(8b+14\).
+\end{corollary}
+\begin{proof}
+For \(Z\in\mathcal S_b\), record the number \(c(Z)\) of its two \(p\)-layers
+in \(\II\). Upward closure makes \(c\) isotone with values \(0,1,2\);
+the selected layers are determined by the count. At the bottom only
+\(0,1\) are allowed. For bottom value \(x\) and top value \(y\geq x\),
+the \(b\) intermediate values may be chosen independently. The count is
+\(\sum_{x=0}^1\sum_{y=x}^2(y-x+1)^b\). Without optional
+rows the size is \(3|\LL_b|-1=6b+11\). Terminal segments of a
+linear extension give upper sets of all sizes through
+\(|\LL_b|-1=2b+3\). In particular at least \(2b+4\) isomorphism types
+are distinguished by cardinality alone.
+\end{proof}
+
+\section{Larger marked members and sharpness}
+When the marked quotient is injective, all additional internal
+coordinates have an explicit description. In the bounded join-semilattice
+\eqref{eq:form}, choose for each extra coordinate \(z\) a row \(T_z\)
+with \(\{a,j\}\nsubseteq T_z\). Add \(z\) to precisely the rows
+\(R\nsubseteq T_z\). This preserves unions and gives an embedding.
+The new label belongs to the lifted \(Q\). Conversely, under injectivity
+the inverse quotient map preserves joins. Rows omitting a given
+coordinate form a lower set closed under unions, containing bottom,
+hence are exactly those below their largest member \(T_z\). This gives
+all one-to-one lifts. Separation requires distinct thresholds for all
+coordinates, including the original ones.
+
+For example, take the three compulsory layers of \eqref{eq:form} for
+\(\LL_b\). For each \(e\in D\) add two internal labels triggered by
+\(a\lor e\) and \(j\lor e\), respectively, where a symbol means
+membership in the row. Each test preserves unions. Every row with an
+exterior label \(e\) contains \(e\) and its two triggers. The lifted
+row \(\{a\}\) already has \(1+|D|\) labels. Thus the family has
+minimum member size at least three. Pure exterior rows distinguish
+different \(e\), the row above \(\{a\}\) distinguishes the two kinds
+of triggers, and the row above \(Q\) distinguishes triggers from
+exterior labels. A pure exterior row containing \(e\) distinguishes
+its trigger from the corresponding mark. Thus separation, the order,
+and the marked frequencies are preserved.
+
+Repeated mixed fibers also occur. Instead add one common label \(z\)
+to every nonempty row of the three compulsory layers for \(\LL_b\).
+Adjoin a further row \(\{a,p\}\) lacking \(z\). Its union with an
+old row is the old lift of the corresponding union. It is a new
+minimal member and its least old upper bound is the lift of \(\{a,p\}\),
+of depth two. Height remains five. The lifted \(Q=\{a,j,z\}\) has
+unique proper submember \(\{a,z\}\), the avoiding generators retain
+atom traces, and the new row changes neither extreme cell. There are
+now two \(a\)-only rows over \(\{p\}\). The generator test characterizes
+equality for general \(Q\); a parametrization of every possible
+multiplicity in its mixed fibers remains open in this treatment.
+
+\paragraph{Two boundary examples.}
+Return each time to the three compulsory layers with \(z\) added,
+before adjoining the further row. First adjoin the pure row \(B\),
+of exterior rank two. It is a new atom below its old lift, which has
+depth two. Unions with old rows are old lifts. Height stays five,
+and the new double avoider lowers the margin to zero. Thus even a
+single unchecked rank-two trace can invalidate the strict bound.
+Alternatively adjoin the pure row \(\{p\}\). Every avoiding generator
+still has an atom trace, but the new member lies below its old lift of
+depth one. A maximal chain through that lift gains one step, and no
+chain gains more. Height is six and the margin is again zero. Both
+examples are separating.
+
+\section{Relation to earlier work}
+The two-element injection and identity \eqref{eq:cells} are elementary.
+Tian uses the four cells for a critical pair and develops matching
+counts under coordinate deletion \cite[Sections 2 and 6]{tian}.
+Shimizu proves that in a height-at-most-four union-closed family containing
+all one-coordinate omissions the frequencies of any pair of distinct
+coordinates sum to at least the family size \cite[Lemma 5.1]{shimizu}.
+His argument compares a double-avoiding cell of height at most two
+with a count of coatoms. His height-five theorem gives existence of a
+strict majority. Here both marks are prescribed, and an embedding gives
+the exact surplus \eqref{eq:surplus}. For instance our three-layer
+equality family lacks the coatom omitting \(a\), since \(j\) entails \(a\).
+
+Bouchard bounds mean member size under a height-four hypothesis
+\cite[Theorem 2.1]{bouchard}. Pulaj and Wood derive local configurations
+forcing abundance in every union-closed extension
+\cite[Section 5]{pulaj}; our rank conditions are tested on the ambient
+family. Cz\'edli and Schmidt use cover-preserving joins in results for
+semimodular lattices \cite{czedli}. The unit increment for an atom is
+standard. The local chain bound, its application to a prescribed pair
+and the equality description are the results for comparison. A targeted
+literature check located no identical statement in these sources.
+Priority and independent review are outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{bouchard} C. Bouchard, \emph{An averaging result for union-closed
+families of sets}, \href{https://arxiv.org/abs/2509.12537}{arXiv:2509.12537} (2025).
+\bibitem{czedli} G. Cz\'edli and E.\,T. Schmidt, \emph{Frankl's conjecture
+for large semimodular and planar semimodular lattices}, Acta Univ.
+Palack. Olomuc. Fac. Rerum Natur. Math. 47 (2008).
+\href{https://dml.cz/handle/10338.dmlcz/133405}{Archival record}.
+\bibitem{pulaj} J. Pulaj and K. Wood, \emph{Local configurations in
+union-closed families}, \href{https://doi.org/10.1080/10586458.2024.2410964}{Experimental Mathematics}, online 2024.
+\bibitem{shimizu} S. Shimizu, \emph{A Lean-verified proof of the empty-set-free
+height-five case of Frankl's conjecture}, v0.4.1, unrefereed preprint,
+\href{https://doi.org/10.5281/zenodo.23244603}{Zenodo} (2026).
+\bibitem{tian} C. Tian, \emph{Frankl's union-closed sets conjecture:
+height four and structural reductions at height five}, v1 manuscript,
+\href{https://arxiv.org/html/2608.25147v1}{arXiv:2608.25147} (2026).
+\end{thebibliography}
+\end{document}
