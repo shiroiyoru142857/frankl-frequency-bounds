@@ -43,6 +43,11 @@ row misses at most one of \(v\) varying coordinates, the absence of a
 strict majority forces a matching deficiency of at least \(v^2\).
 For an arbitrary marked interval we give the corresponding bound with
 an explicit correction counting repeated omissions in the avoiding traces.
+We reduce the choice of the marked member to minimal generator covers,
+classify critical traces obstructing a two-label choice when a generator
+cover saves at most one generator over the number of critical labels,
+and give examples where the optimum repeated-omission cost
+grows exponentially although the mixed cells match perfectly.
 \end{abstract}
 
 \section{Two specified coordinates}
@@ -717,6 +722,254 @@ The remaining question in this approach is whether some choice of
 satisfy these inequalities in a smallest counterexample. The arguments
 give neither such a choice in general nor an exclusion of all patterns
 with large simultaneous omissions.
+
+\section{Choosing the marked member and the omitted coordinates}
+Throughout this section the height is unrestricted. A \emph{square
+certificate} means a choice meeting the single-omission hypothesis of
+Theorem~\ref{th:allheight} and satisfying \(\eta+B_W<|W|^2\).
+
+\subsection{The two choices can be made in order}
+Fix the marks \(a,j\). On the remaining coordinates form a graph \(G\)
+by joining \(z,w\) when some double-containing row misses both.
+For \(z\in W\) let \(\mathcal A_z\) consist of actual rows avoiding
+\(a,j,z\), and put
+\[
+ p_Q(z)=|\{R\setm Q:R\in\mathcal A_z\}\setm\{\botset\}|.
+\]
+\begin{proposition}\label{pr:selection}
+The admissible \(W\) for single omissions are precisely the nonempty
+independent sets of \(G\). For each such \(W\), \(\eta\) is independent
+of \(Q\), and \(B_W(Q)=\sum_{z\in W}(|\mathcal A_z|-p_Q(z))\)
+is nondecreasing under inclusion of \(Q\). Its minimum is attained on
+an inclusion-minimal member containing \(T=\{a,j\}\cup W\). Each such
+member is a union of at most \(|T|\) generators.
+\end{proposition}
+\begin{proof}
+An edge inside \(W\) is exactly a violation of the omission condition.
+The matching graph uses only the two marks and \(W\). In each fiber
+with nonempty trace, \(b_z\) counts all but the first omitting row,
+and at the empty trace it counts them all. This gives the formula.
+Enlarging \(Q\) projects the old traces further, which can only lower
+their nonempty image count. For each \(x\in T\) choose a generator
+below a minimal \(Q\) containing \(x\), using the decomposition of
+\(Q\) into generators. Their union contains \(T\) and must equal \(Q\).
+\end{proof}
+
+There is a generator test for nonadjacency. A double-containing row
+avoiding \(z,w\) exists exactly when each mark has a generator
+containing it and avoiding \(z,w\). Unite the two generators in one
+direction; decompose the row in the other. Hence a pair \(z,w\) can
+serve as \(W\) if and only if there is a mark \(i\in\{a,j\}\) such
+that \(\{z,w\}\) meets every generator containing \(i\).
+
+The unrounded inequality of Theorem~\ref{th:allheight} has a useful
+limitation as a guide to \(Q\). After subtracting its right side from
+its left side one obtains exactly
+\[
+ \omega\eta-\sum_{z\in W}\bigl(\ell_z+r_z-N_{10}\bigr).
+\]
+Indeed \(b_z-h_z=u_z-(L-1)\) and \(C=N_{11}-L\); all \(L\)-terms
+cancel. Its slack is independent of \(Q\). Optimizing \(Q\) helps the
+square certificate through the discarded nonnegative terms.
+
+\subsection{An exact test for two hidden labels}
+Suppose the marks have equal frequency, so each mixed cell has \(y\)
+rows. Take \(W=\{z,w\}\) independent in \(G\). One mixed cell has no
+row missing both \(z,w\), since two such rows on opposite sides would
+have a forbidden union. Call that cell the right side. Write \(r_i,l_i\)
+for the right and left omission counts for \(i=z,w\), and \(s\) for
+the number of left rows missing both.
+\begin{proposition}\label{pr:twohall}
+The exact matching deficiency is
+\[
+ \eta=\max\{0,\ r_z+l_z-y,\ r_w+l_w-y,\ r_z+r_w+s-y\}.
+\]
+In particular, at a minimal \(Q\) as in Proposition~\ref{pr:selection},
+put \(e=B_W(Q)\). This choice is a square certificate precisely when
+\(e\le3\) and the last three entries of the maximum are at most \(3-e\).
+\end{proposition}
+\begin{proof}
+Right rows missing neither label have all left rows as neighbors.
+Right rows missing \(z\) have the \(y-l_z\) left rows containing \(z\)
+as neighbors, and likewise for \(w\). When both types occur, their
+combined neighborhood has size \(y-s\). The deficiency form of Hall's
+theorem takes the largest excess of a right subset over its neighborhood.
+For a fixed set of types, include all rows of those types. If one
+omitting type is empty, the combined expression is dominated by the
+single-type bound since \(s\le l_z,l_w\). This gives the formula.
+\end{proof}
+
+For a singleton \(W=\{z\}\) one likewise has
+\(\eta=\max(0,\ell_z+r_z-N_{10})\), even for unequal marks, by matching
+omitting rows to containing partners. Here a certificate requires
+\(\eta=b_z=0\). Equivalently the mixed matching must saturate its
+smaller side and projection outside \(Q\) must separate
+\(\mathcal A_z\cup\{\varnothing\}\), including the adjoined bottom.
+
+\paragraph{A two-label choice missed by every singleton.}
+On \(\{a,j,p,q,z,w\}\) take the family generated by
+\(\{a,p\},\{a,q\},\{j,z\},\{j,w\}\). There are three rows on each
+mixed side, nine containing both marks and none avoiding both.
+Both marks have frequency 12 among 15 rows, and each other label has
+frequency eight. For any hidden singleton, all three rows on one
+mixed side and one on the other side omit it, so \(\eta=1\) and the
+strict singleton test fails for every \(Q\). Instead take
+\(W=\{z,w\}\) and \(Q=\{a,p,j,z,w\}\). Each double-containing row
+contains \(z\) or \(w\), \(B_W=0\), and exactly one \(j\)-only row
+covers \(W\). No \(a\)-only row meets \(W\), hence \(\eta=2\) and
+\(\eta+B_W=2<4\).
+
+\subsection{What minimality forces on four critical coordinates}
+Consider a smallest counterexample to strict majority in the
+empty-set-free formulation, minimizing family size and then ground
+size. It is separating and has \(m=2t\) and at least three critical
+labels of frequency \(t\), by \cite[Lemmas 2.1--2.2]{tian} applied
+with the height of this family as the bound. Write \(K\) for the
+critical labels. No two generators cover \(K\). Indeed, deleting two
+distinct generators preserves closure; if their union covers \(K\),
+every surviving frequency is at most \(t-1\) in a family of size
+\(2t-2\). The same deletion argument with one generator excludes a
+generator covering \(K\). This is the generator-cover lower bound
+used in \cite[Section 7]{tian}; its proof here needs no height bound.
+
+\begin{theorem}[Four critical coordinates]\label{th:fourchoice}
+Suppose \(|K|=4\). Use two critical coordinates as marks and the other
+two as \(W\). Either some choice has single omissions, or the nonempty
+traces on \(K\) are of one of the following two forms:
+\begin{enumerate}
+\item every nonempty subset of \(K\) occurs;
+\item every nonempty subset except one singleton \(\{c\}\) occurs.
+In this case the two-element generator traces are exactly the three
+pairs containing \(c\), and each other singleton is a generator trace.
+\end{enumerate}
+Conversely, either listed trace structure precludes single omissions
+for every such choice. If a choice does have single omissions, its
+remaining numerical test is exactly Proposition~\ref{pr:twohall}.
+\end{theorem}
+\begin{proof}
+With marks \(P\subseteq K\), \(|P|=2\), failure of single omissions
+means precisely that the trace \(P\) occurs. All six failures therefore
+give all pair traces and, by unions, all larger traces. The generator
+cover bound just proved allows us to apply Theorem~\ref{th:star} below;
+its three required neighbors exhaust \(K\setm\{c\}\). Conversely,
+either listed structure has all six pair traces.
+\end{proof}
+
+The same obstruction can be classified for more critical coordinates
+when the minimum generator cover is large. Write \(k_0=|K|\) and let
+\(\gamma\) be the minimum number of generators covering \(K\).
+\begin{theorem}\label{th:star}
+Suppose \(k_0\ge4\) and \(\gamma\ge k_0-1\).
+No disjoint critical pairs of marks and hidden labels give single
+omissions if and only if the nonempty traces on \(K\) have one of
+the following descriptions:
+\begin{enumerate}
+\item All nonempty subsets occur.
+\item There is a label \(c\) and a set \(D_c\subseteq K\setm\{c\}\)
+with \(|D_c|\ge3\). All nonempty subsets avoiding \(c\) occur.
+A subset containing \(c\) occurs precisely when it meets \(D_c\).
+\end{enumerate}
+In the second case the two-element generator traces are exactly
+\(\{c,x\}\), \(x\in D_c\). In particular \(k_0=4\) gives
+Theorem~\ref{th:fourchoice}, since minimality yields \(\gamma\ge3\).
+\end{theorem}
+\begin{proof}
+A generator supplying three critical labels, or two generators
+supplying disjoint pairs, would give a cover of size at most \(k_0-2\)
+by supplying the other labels one at a time. Thus generator traces
+have size at most two and the graph of pair traces on generators
+has no disjoint edges.
+
+For any distinct \(i,z,w\in K\) choose a fourth critical mark \(j\).
+The generator test shows that absence of all sparse choices is
+equivalent to the existence, for every such triple, of an
+\(i\)-generator avoiding \(z,w\). If \(i\) has no singleton generator
+trace, this condition says exactly that \(i\) has at least three
+distinct neighbors in the generator graph: two labels can cover
+at most two of the required partner choices. If all singleton traces
+occur, unions give the first description. Otherwise take a missing
+singleton \(c\). Its three incident edges force every edge to meet
+\(c\), since an edge away from \(c\) misses one of the three. Every
+other vertex has degree at most one, so has a singleton generator
+trace. Uniting those singletons and the edges at \(c\) gives exactly
+the second description. Conversely, in either description each
+critical \(i\) can occur while any two other specified labels are
+avoided. Unite such rows for the two marks to violate single omissions.
+\end{proof}
+
+\paragraph{Frequency cost of the second trace structure.}
+Put \(p=|D_c|\) and \(g=2^{k_0-1-p}\). In a fiber of the trace on \(K\)
+call its multiplicity minus one its number of extra rows. Let \(e_c\)
+sum these extras over fibers containing \(c\). Then
+\[
+                 e_c\ \ge\ \left\lceil\frac{pg}{p-1}\right\rceil .
+\]
+Indeed the distinct supported traces contain each neighbor \(x\in D_c\)
+exactly \(g\) more often than \(c\): the missing traces all contain
+\(c\), avoid \(D_c\), and may use any of the other \(k_0-1-p\) labels.
+In the actual family \(f(c)=f(x)\), so at least \(g\) extra rows
+containing \(c\) must omit each particular neighbor. Each extra
+\(c\)-row omits at most \(p-1\) neighbors. Sum over \(D_c\).
+
+This bound is sharp for integer trace multiplicities even after imposing
+frequency exactly one half on every coordinate of \(K\).
+Give each allowed trace one row, including the empty trace. Put
+\(b=\lceil pg/(p-1)\rceil\) and add \(b\) rows containing \(c\).
+Place each of the \(p\) neighbors in \(b-g\) of these rows: assign
+the slots for each successive neighbor to consecutive positions in a
+cyclic list of the \(b\) rows, resuming where the previous assignment
+ended. Since \(p(b-g)\ge b\), each row receives a neighbor, and a
+neighbor's positions are distinct. If there are labels outside
+\(\{c\}\cup D_c\), then \(g\) is even. Put each such label in
+\(b-g/2\) of these rows, correcting its initial advantage \(g/2\)
+over \(c\). Finally add \(b-g\) rows of empty critical trace. The
+total multiplicity becomes \(2^{k_0}+2(b-g)\) and each critical
+frequency is \(2^{k_0-1}+b-g\). For four critical labels this gives
+18 rows of trace data, two extra rows containing \(c\), and frequency
+nine for each label. These are multiplicities on the critical labels
+only. Realizing the distinct rows by external coordinates, controlling
+their frequencies and enforcing union closure are additional conditions.
+
+\subsection{Perfect mixed matchings alone need not give a certificate}
+\begin{theorem}\label{th:tail}
+For \(n\ge8\) let \(\F_n=\{R\subseteq[n]:|R|\ge4\}\). Every pair
+of labels can be taken as the two most frequent marks. The minimum
+of \(\eta+B_W(Q)\) over all admissible nonempty \(W\) and all \(Q\)
+is
+\[
+ \sum_{i=4}^{n-4}\binom{n-4}{i}.
+\]
+Every admissible \(W\) has size one, and \(\eta=0\). Thus no pair of
+marks gives a square certificate, even though the maximum frequency
+as a proportion of family size tends to \(1/2\) from above.
+\end{theorem}
+\begin{proof}
+The family is separating, union-closed and invariant under permutations.
+For any distinct hidden \(z,w\), the row \([n]\setm\{z,w\}\) contains
+both marks. Hence only singletons are admissible. For \(W=\{z\}\),
+adding \(z\) injects the omitting rows on each mixed side into its
+containing rows. The equal-size mixed sides therefore admit a perfect
+matching by the singleton formula.
+
+A minimal \(Q\) containing \(a,j,z\) has one further label \(p\).
+For each exterior trace \(E\), the possible rows avoiding \(a,j,z\)
+are \(E\) and \(E\cup\{p\}\), subject to the minimum size four.
+Exactly one repeated omission occurs if \(|E|\ge4\), and there is no
+omitting row of empty trace. Count those \(E\) and apply
+Proposition~\ref{pr:selection} to all larger \(Q\). The count is
+positive already at \(n=8\). Finally \(2f(a)-|\F_n|=\binom{n-1}{3}\):
+pair the sets containing \(a\) with those avoiding it by toggling \(a\);
+the excess comes exactly from three-element subsets outside \(a\).
+Since \(|\F_n|=2^n-\sum_{i=0}^3\binom ni\), the frequency assertion
+follows.
+\end{proof}
+
+These examples have a strict majority. They show that separation,
+near-half frequencies, and a perfect mixed matching do not suffice to
+select \(Q,W\). For a smallest counterexample we have neither excluded
+the two four-critical traces above nor bounded the avoiding repetitions
+in every admissible branch. Choices involving noncritical labels remain
+available even in the two listed trace structures.
 
 \section{Relation to earlier work}
 The two-element injection and identity \eqref{eq:cells} are elementary.
