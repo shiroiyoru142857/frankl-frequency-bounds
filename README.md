@@ -12,9 +12,11 @@ Section 7 uses double-containing rows that omit part of the marked set to distin
 
 Theorem 7.5 applies at arbitrary height to any member containing the two marks in a separating family. Choose `v` hidden labels. Let `η` be the number of rows on the smaller mixed side left unmatched when each matched union must contain all chosen labels. Count repeated omissions in the double-avoiding cell, allowing one omission per chosen label at each nonempty exterior trace and none at the empty trace. If each double-containing row misses at most one chosen label, the absence of a strict majority forces `η + repeated omissions ≥ v²`. The full inequality also treats larger simultaneous omissions. The paper gives equality examples of unbounded height with fixed exterior rank two. Finding a choice of labels and marked set that forces a contradiction in every hypothetical counterexample remains open.
 
-Section 8 studies how to choose the marked member and hidden coordinates in Theorem 7.5. At fixed hidden coordinates only inclusion-minimal marked members need testing. For two hidden labels and tied marks, four cell counts and the count missing both on one side determine the matching deficiency exactly. When four coordinates are critical, failure of every critical two-label choice forces either all nonempty critical traces or all except one singleton. Theorem 8.4 classifies the corresponding obstruction for any number of critical coordinates when their minimum generator cover is at least their number minus one. In the second trace structure one can balance every critical frequency exactly at one half with integer trace multiplicities. An ambient union-closed realization with the required frequency bound on every external coordinate remains unproved.
+Section 8 studies how to choose the marked member and hidden coordinates in Theorem 7.5. At fixed hidden coordinates only inclusion-minimal marked members need testing. For two hidden labels and tied marks, four cell counts and the count missing both on one side determine the matching deficiency exactly. When four coordinates are critical, failure of every critical two-label choice forces either all nonempty critical traces or all except one singleton. Theorem 8.4 classifies the corresponding obstruction for any number of critical coordinates when their minimum generator cover is at least their number minus one. In the second trace structure one can balance every critical frequency exactly at one half with integer trace multiplicities.
 
 A 15-member example needs two hidden labels to pass the square test. All four singleton choices fail and the displayed two-label choice has cost two. In the other direction, the family of all subsets of size at least four gives a limitation. For ground size at least eight the mixed matching graph for every eligible choice admits a perfect matching, but repeated omissions rule out the strict square test for every choice of marks, marked member and hidden labels. These families have a strict majority. The first four minimum costs are 1, 6, 22 and 64.
+
+Section 9 shows that the 18-row balanced table has a union-closed realization and computes the least possible maximum external frequency as 17. In the large generator-cover branch with at least four critical coordinates, Theorem 9.3 requires at least four noncritical coordinates. The full critical fiber contains the universe and one distinct maximal avoiding row per external coordinate. With at most two additional rows, Theorem 9.4 supplies two external labels meeting the single-omission condition. At three additional rows it characterizes the obstruction. Obtaining the matching and repeated-omission bound for the supplied labels remains open.
 
 Run the finite checks with Python 3.10 or later. They use only the standard library.
 
@@ -23,6 +25,7 @@ python checks/check_pair.py
 python checks/check_slack.py
 python checks/check_omissions.py
 python checks/check_selection.py
+python checks/check_external.py
 ```
 
 The first check enumerates 19, 45, 115 and 309 upper sets at `b = 2, 3, 4, 5`. It also tests a Fano-plane exterior, equality examples with hidden coordinates, and two examples where the strict frequency margin fails. The second check tests 80 sharp examples and 144 further sampled families, including 766 checks of the coordinate switch. The general statements are proved in the manuscript.
@@ -30,6 +33,8 @@ The first check enumerates 19, 45, 115 and 309 upper sets at `b = 2, 3, 4, 5`. I
 The third check exhausts the 2,039 separating union-closed families of nonempty sets with full union on four labeled coordinates. Testing all eligible top pairs, marked members and nonempty hidden subsets in these families, plus four Boolean extensions of the table in Section 7, gives 15,424 checks of the unrestricted inequality. In 1,293 of those checks the repeated-omission correction is positive. A separate enumeration of 26,984 families with prescribed trace sections and a comparison with brute-force matching on 1,100 abstract instances check the local and matching arguments.
 
 The fourth check tests 6,984 admissible choices across all 2,039 separating full-ground families on four coordinates, compares the two-label formula with 1,224 abstract mixed tables, and checks the classification on 4,063 abstract generator-trace systems on four to six coordinates. Its multiplicity test constructs balanced examples without making any assertion about their realization.
+
+The fifth check verifies the 18-row realization directly. It tests the hitting-pair equivalence and the empty-trace omission bound on all 2,271 union-closed families of nonempty sets with full union on four coordinates, and tests the surplus classification on 28,553 abstract support tables and the single-external-row argument on 747 intersecting generator graphs.
 
 ## Height five and attribution
 

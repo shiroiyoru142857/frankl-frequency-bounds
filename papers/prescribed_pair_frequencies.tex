@@ -48,6 +48,10 @@ classify critical traces obstructing a two-label choice when a generator
 cover saves at most one generator over the number of critical labels,
 and give examples where the optimum repeated-omission cost
 grows exponentially although the mixed cells match perfectly.
+For the 18-row balanced star table we compute the least possible
+maximum exterior frequency in a union-closed realization: it is 17.
+At least four external coordinates are necessary in the large
+generator-cover branch of a smallest counterexample.
 \end{abstract}
 
 \section{Two specified coordinates}
@@ -928,7 +932,8 @@ frequency is \(2^{k_0-1}+b-g\). For four critical labels this gives
 18 rows of trace data, two extra rows containing \(c\), and frequency
 nine for each label. These are multiplicities on the critical labels
 only. Realizing the distinct rows by external coordinates, controlling
-their frequencies and enforcing union closure are additional conditions.
+their frequencies and enforcing union closure impose further conditions;
+Theorem~\ref{th:eighteen} determines the optimum for this particular table.
 
 \subsection{Perfect mixed matchings alone need not give a certificate}
 \begin{theorem}\label{th:tail}
@@ -970,6 +975,181 @@ select \(Q,W\). For a smallest counterexample we have neither excluded
 the two four-critical traces above nor bounded the avoiding repetitions
 in every admissible branch. Choices involving noncritical labels remain
 available even in the two listed trace structures.
+
+\section{External coordinates in a critical trace table}
+We first fix a set \(K\) of tracked coordinates, without assuming any
+frequency bound. Write \(\mathcal P=\{R\cap K:R\in\F\}\) and let
+\(n_S\) be the multiplicity of \(S\in\mathcal P\). An actual row of
+empty trace is still a nonempty set of external coordinates.
+
+\subsection{The optimum for the 18-row table}
+If \(z\) occurs in an empty-trace row \(A\), then \(A\cup R\) shows
+that every attained trace has a row containing \(z\). More precisely,
+suppose \(z\) occurs in \(h\) empty-trace rows. Set
+\(d_{\varnothing}=n_{\varnothing}-h\) and \(d_S=n_S-1\) for
+\(S\ne\varnothing\). Then
+\[
+ |\F|-f(z)\ \le\
+ \max_{P\in\mathcal P:\ d_P>0}\ \sum_{S\subseteq P,\ S\in\mathcal P}d_S ,
+\]
+where an empty maximum means zero. Indeed, each \(d_S\) bounds the
+omissions in its fiber, and if there are any omissions their union
+is a row omitting \(z\). Its trace \(P\) contains the trace of every
+other omission and has \(d_P>0\).
+
+\begin{theorem}\label{th:eighteen}
+In the 18-row table of Section 8, the least possible maximum frequency
+among external coordinates in an empty-set-free union-closed
+realization is 17.
+\end{theorem}
+\begin{proof}
+Write \(K=\{c,1,2,3\}\), relabeling the three neighbors as necessary.
+There is one row for each trace other than \(\{c\}\), with an extra
+row at each of \(\varnothing,\ P=\{c,1,3\},\ H=\{c,2\}\).
+The two empty-trace rows are comparable, as their union is one of them.
+Choose \(z\) in the smaller nonempty row. It occurs in both and in
+every singleton fiber. Only \(P\) and \(H\) can have an omission,
+at most one each. They cannot both have one: the union would omit
+\(z\) at \(P\cup H=K\), whose unique row contains \(z\).
+
+For attainment take two external coordinates \(z,u\). Use the fifteen
+rows \(S\cup\{z,u\}\) for \(S\subseteq K,\ S\ne\{c\}\), and add
+\(\{z\},\ P\cup\{u\},\ H\cup\{z\}\). A union with a row of the first
+kind again has that form. The three pairwise unions of the added rows
+are \(P\cup\{z,u\}, H\cup\{z\}, K\cup\{z,u\}\). The four tracked
+frequencies are nine each, and \(f(z)=17,\ f(u)=16\).
+\end{proof}
+
+\subsection{The full critical fiber and the size of a star table}
+Return to a separating smallest counterexample of size \(2t\), with
+\(K\) its entire set of critical coordinates. Put \(k=|K|\),
+\(V=U\setm K\), \(q=|V|\) and
+\(\mathcal B=\{R\in\F:K\subseteq R\}\). For each \(x\in V\) the
+largest row \(T_x\) avoiding \(x\) contains all of \(K\): each
+critical label occurs more often than \(x\), so has a row avoiding
+\(x\); unite such rows. The avoiding rows form the principal ideal
+below \(T_x\), so separation makes all \(T_x\) distinct. With \(U\)
+this gives \(q+1\) distinct rows in \(\mathcal B\). Define the surplus
+\[
+ r=|\mathcal B|-(q+1).
+\]
+This uses the maximal-avoider construction also used in
+\cite[Section 2]{tian}.
+
+\begin{proposition}\label{pr:starcost}
+In the star branch of Theorem~\ref{th:star}, put \(p=|D_c|\) and
+\(g=2^{k-1-p}\). Then
+\[
+ t\ \ge\ 2^{k-1}+q+r+\left\lceil\frac{g}{p-1}\right\rceil .
+\]
+In the full Boolean branch one has \(t\ge2^{k-1}+q+r\).
+Neither bound requires an empty critical trace.
+\end{proposition}
+\begin{proof}
+There are \(2^{k-1}-g\) distinct traces containing \(c\) in the
+star branch. Each neighbor occurs in \(g\) more distinct traces
+than \(c\). As in Section 8, at least \(pg\) omissions of neighbors
+are needed among extra \(c\)-rows, since their actual frequencies
+are equal. All \(q+r\) extra rows at trace \(K\) omit none, while
+every other extra \(c\)-row omits at most \(p-1\) neighbors. Hence
+\(t\ge 2^{k-1}-g+q+r+\lceil pg/(p-1)\rceil\), as required.
+In the full branch each critical label occurs in \(2^{k-1}\)
+traces and also in every extra row at trace \(K\).
+\end{proof}
+
+Under the cover assumption \(\gamma\ge k-1\) of Theorem~\ref{th:star},
+every generator has at most two critical labels. A counterexample has
+no singleton or two-element row: union with a singleton injects its
+avoiders into its containing rows with one row left over; for a
+two-element row use the injection and cell identity of Section 1.
+Consequently each generator contains an external coordinate, and so
+does every member.
+
+\begin{theorem}\label{th:fourexternal}
+Let \(k\ge4\) and \(\gamma\ge k-1\) in a smallest counterexample.
+Then at most \(t\) rows contain exactly one external coordinate, and
+\(q\ge4\). In fact, with \(\delta_x=t-f(x)\),
+\[
+ (q-3)t\ \ge\ \sum_{x\in V}\delta_x+
+                \sum_{R\in\F}\max(0,|R\cap V|-2).
+\]
+\end{theorem}
+\begin{proof}
+Draw an edge on \(K\) for each two-element generator trace. Two disjoint
+edges would allow a generator cover of size at most \(k-2\). A nonempty
+graph with pairwise intersecting edges either has a vertex common to
+all edges or consists of the three edges of a triangle: once \(uv\)
+and \(uw\) occur, an edge avoiding \(u\) must be \(vw\), which
+precludes any further edge. A generator inside a row with a single
+external coordinate must contain that coordinate and exactly two critical
+labels, since it has size at least three. In the common-vertex case
+every such row contains that critical vertex. In the triangle case
+every such row misses any fixed critical vertex outside the triangle;
+one exists since \(k\ge4\). Either observation bounds the number of
+such rows by \(t\). With no edges there are no such rows.
+
+Write \(N_1\) for their number. With no purely critical rows, summing
+external incidences gives \(4t-N_1+\sum_R\max(0,|R\cap V|-2)\).
+Equating this to \(qt-\sum_x\delta_x\) proves the inequality.
+Since \(V\ne\varnothing\) and every \(\delta_x\ge1\), it forces
+\(q\ge4\).
+\end{proof}
+
+Order \(V\) by \(x\preceq y\) when every row containing \(x\) contains
+\(y\). Let \(M\) be its maximal elements. Every row now meets \(M\).
+Each member of \(M\) has frequency at most \(t-1\), so \(|M|\ge3\).
+In particular Proposition~\ref{pr:starcost} excludes the minimum total
+\(2^k+2\lceil g/(p-1)\rceil\) allowed by the critical marginal counts
+alone, for all \(k,p\) in the star branch, including lifts with no
+empty critical trace. At \(k=4,p=3\) it already requires \(t\ge13\).
+This last numerical bound concerns the trace argument; separate
+small-ground and minimal-counterexample bounds also apply.
+
+\subsection{Selecting two external labels}
+For distinct external \(x,y\), some critical pair of marks admits
+\(W=\{x,y\}\) with single omissions if and only if \(\{x,y\}\)
+meets every row in \(\mathcal B\). Indeed, a full critical row missing
+both labels defeats every choice of marks. Conversely, if each critical
+label had a row avoiding both, their union would be such a full row.
+Thus there is a critical \(a\) all of whose rows meet \(\{x,y\}\);
+any other critical label can serve as the second mark.
+
+\begin{theorem}\label{th:externalpair}
+Under \(\gamma\ge k-1,\ k\ge4\), two external labels giving single
+omissions for some critical marks always exist when \(r\le2\).
+If \(r=3\) and there is no such pair, then \(M\) has exactly three
+elements and the three surplus rows have the three distinct singleton
+traces on \(M\). Conversely this pattern precludes every external pair.
+\end{theorem}
+\begin{proof}
+Any pair of distinct maximal external coordinates hits \(U\) and
+all \(T_z\), \(z\in V\): a maximal coordinate \(x\) is missing from
+\(T_z\) exactly when \(x\preceq z\), hence only when \(x=z\).
+Each surplus row meets \(M\). If there are at most two, pick a maximal
+label from each, extending to two distinct labels if needed. This
+hits all of \(\mathcal B\). Also, any hitting pair in \(V\) can be
+raised to maximal labels and extended to a pair in \(M\).
+
+If three surplus rows defeat every pair, their nonempty traces
+\(H_1,H_2,H_3\) on \(M\) are pairwise disjoint; an element in an
+intersection and one in the remaining trace would hit all three.
+The union of any two surplus rows has trace \(H_i\cup H_j\), different
+from every surplus trace. It must therefore be compulsory, and so
+misses at most one maximal label. For each pair its complement contains
+the nonempty third trace. This forces each \(H_i\) to be a singleton
+and leaves no maximal label outside the three. The converse follows
+because a pair cannot meet three disjoint supports.
+\end{proof}
+
+Thus a star table that obstructs \emph{all} external two-label choices
+must pay at least three further rows at the full trace, or four if
+\(|M|\ge4\), beyond the \(q+1\) compulsory rows. For example, in the
+four-critical star with \(|M|=3\) this requires at least 32 members,
+by Proposition~\ref{pr:starcost} and Theorem~\ref{th:fourexternal}.
+The theorem supplies the single-omission
+condition in its stated range. A pair it supplies still needs a marked
+member \(Q\) with \(\eta+B_W(Q)\le3\) for Theorem~\ref{th:allheight}
+to force a contradiction.
 
 \section{Relation to earlier work}
 The two-element injection and identity \eqref{eq:cells} are elementary.
