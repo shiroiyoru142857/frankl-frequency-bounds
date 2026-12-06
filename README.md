@@ -18,6 +18,8 @@ A 15-member example needs two hidden labels to pass the square test. All four si
 
 Section 9 shows that the 18-row balanced table has a union-closed realization and computes the least possible maximum external frequency as 17. In the large generator-cover branch with at least four critical coordinates, Theorem 9.3 requires at least four noncritical coordinates. The full critical fiber contains the universe and one distinct maximal avoiding row per external coordinate. With at most two additional rows, Theorem 9.4 supplies two external labels meeting the single-omission condition. At three additional rows it characterizes the obstruction. Obtaining the matching and repeated-omission bound for the supplied labels remains open.
 
+Section 10 gives a lower bound on the cost independent of the marked member. When the family has even size, the marks are equally frequent, one mark forces an occurrence of at least one of the two selected labels, and both selected labels have below-half frequency, Theorem 10.2 characterizes every successful cost-three choice. The only possible marked member is the intersection of all rows containing the four labels. Success requires matching deficiency three and zero repeated omissions. A 16-member example attains this bound. For the minimal-counterexample argument the full inequality of Theorem 7.5 also permits a cost of six at a five-element marked member. Corollary 10.4 excludes the case where a selected maximal external label occurs only in the full critical fiber when the surplus is at most two. The remaining branch still lacks a uniform bound on the cost.
+
 Run the finite checks with Python 3.10 or later. They use only the standard library.
 
 ```sh
@@ -26,6 +28,7 @@ python checks/check_slack.py
 python checks/check_omissions.py
 python checks/check_selection.py
 python checks/check_external.py
+python checks/check_transfer_cost.py
 ```
 
 The first check enumerates 19, 45, 115 and 309 upper sets at `b = 2, 3, 4, 5`. It also tests a Fano-plane exterior, equality examples with hidden coordinates, and two examples where the strict frequency margin fails. The second check tests 80 sharp examples and 144 further sampled families, including 766 checks of the coordinate switch. The general statements are proved in the manuscript.
@@ -35,6 +38,8 @@ The third check exhausts the 2,039 separating union-closed families of nonempty 
 The fourth check tests 6,984 admissible choices across all 2,039 separating full-ground families on four coordinates, compares the two-label formula with 1,224 abstract mixed tables, and checks the classification on 4,063 abstract generator-trace systems on four to six coordinates. Its multiplicity test constructs balanced examples without making any assertion about their realization.
 
 The fifth check verifies the 18-row realization directly. It tests the hitting-pair equivalence and the empty-trace omission bound on all 2,271 union-closed families of nonempty sets with full union on four coordinates, and tests the surplus classification on 28,553 abstract support tables and the single-external-row argument on 747 intersecting generator graphs.
+
+The sixth check tests the member-independent inequality 17,602 times, checks the one-auxiliary-coordinate projection identity 14,352 times, and independently computes 720 matchings in the complete-graph examples. The latter examples have zero full-fiber surplus and fail the large generator-cover assumption.
 
 ## Height five and attribution
 

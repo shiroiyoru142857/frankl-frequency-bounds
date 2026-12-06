@@ -52,6 +52,9 @@ For the 18-row balanced star table we compute the least possible
 maximum exterior frequency in a union-closed realization: it is 17.
 At least four external coordinates are necessary in the large
 generator-cover branch of a smallest counterexample.
+For an even family and two below-half external frequencies, the
+strict two-label test, whenever successful, determines its marked
+member uniquely and gives an injection of the whole avoiding cell.
 \end{abstract}
 
 \section{Two specified coordinates}
@@ -1151,6 +1154,221 @@ condition in its stated range. A pair it supplies still needs a marked
 member \(Q\) with \(\eta+B_W(Q)\le3\) for Theorem~\ref{th:allheight}
 to force a contradiction.
 
+\section{The numerical test after selecting an external pair}
+Let \(W=\{x,y\}\) meet every row containing a mark \(a\), and take a
+second mark \(j\) of the same frequency. These are the choices
+provided by Theorem~\ref{th:externalpair}. The next two results do
+not require minimality, a height bound, or the generator-cover
+assumption. Put \(T=\{a,j,x,y\}\). A candidate \(Q\) is any member
+containing \(T\). As before, \(00\) denotes the actual rows avoiding
+both marks, and \(\eta\) is the matching deficiency of the mixed cells.
+
+\subsection{One loss in the matching or two losses in projection}
+Let \(H\) be the rows avoiding both \(x,y\), and \(D\) the rows
+containing both. No row of \(H\) contains \(a\). Split \(H\) into
+\(h_0\) rows without \(j\) and \(s\) with \(j\). Write \(n\) for
+the number of rows containing \(T\), \(v\) for the \(a\)-only mixed
+rows in \(D\), and \(d_0\) for the rows in \(D\) without \(a\).
+\begin{theorem}\label{th:fixedbarrier}
+Every candidate satisfies
+\[
+ \eta+B_W(Q)\ \ge\
+  1+m-f(x)-f(y)+d_0+|\,h_0+1-n\,|.
+\]
+\end{theorem}
+\begin{proof}
+Each of the \(s\) mixed rows avoiding both labels needs a partner
+containing both. Only \(v\) partners are available, so
+\(\eta\ge\max(0,s-v)\). Next adjoin \(Q\) to the \(h_0\) rows and
+the formal bottom. Their images lie among the \(n\) rows containing
+\(T\). Identifications in this map count as losses for both
+coordinates, since its domain avoids both labels and both marks.
+Thus \(B_W(Q)\ge2\max(0,h_0+1-n)\).
+Put \(A=h_0+1-n\). By counting the four cells of \(W\),
+\(|H|-|D|=m-f(x)-f(y)\); also \(|D|=n+v+d_0\). Consequently
+\(s-v+A=1+m-f(x)-f(y)+d_0\).
+Add the two bounds and use \(2\max(0,A)-A=|A|\).
+\end{proof}
+
+\subsection{The only possible marked member}
+Define \(L_T\) as the intersection of all actual members containing
+\(T\). The intersection itself need not be a member. Write
+\(\mathcal A=00\cup\{\varnothing\}\).
+\begin{theorem}\label{th:uniquecheap}
+Suppose \(m=2u\) and \(f(x),f(y)<u\). There exists a candidate
+with \(\eta+B_W(Q)\le3\) if and only if, after possibly interchanging
+\(x,y\), all the following hold:
+\begin{enumerate}
+\item \(f(x)=f(y)=u-1\), and every \(x\)-row contains \(a\).
+\item Every actual \(00\)-row avoids \(W\). The set \(L_T\) is a
+member, and adjoining \(L_T\) maps \(\mathcal A\) bijectively onto
+the rows containing \(T\).
+\item At most three \(a\)-only mixed rows omit \(x\).
+\end{enumerate}
+In that event \(Q=L_T\) is the unique successful choice,
+\(\eta=3\), and \(B_W(Q)=0\).
+\end{theorem}
+\begin{proof}
+Theorem~\ref{th:fixedbarrier} forces both frequencies to equal \(u-1\),
+\(d_0=0\), and \(n=h_0+1\). The identity in its proof gives
+\(s-v=3\), so success forces \(\eta=3\) and \(B_W=0\).
+Since \(d_0=0\), one of \(x,y\) forces \(a\): otherwise unite two
+rows missing \(a\) that separately supply \(x\) and \(y\).
+Name a forcing label \(x\). Then all \(00\)-rows omit \(x\).
+Zero loss for \(x\) means that adjoining \(Q\) is injective on
+\(\mathcal A\), including bottom. Its codomain has size
+\(n=h_0+1\le|\mathcal A|\). Equality follows: the \(h_0\) rows exhaust
+\(00\) and the map is onto. All its images contain \(Q\), and \(Q\)
+is one image, so \(Q=L_T\).
+
+For the remaining matching condition take the \(a\)-only cell on the
+right and the \(j\)-only cell on the left. All left rows omit \(x\);
+exactly \(s\) also omit \(y\). No right row omits both. If \(b\)
+right rows omit \(x\), Proposition~\ref{pr:twohall} reduces to
+\(\eta=\max\{b,s-v\}\): the right rows omitting \(y\) number
+\(N_{10}-b-v\), so their single-label term is \(s-v-b\).
+This proves the third necessity. Conversely the stated bijection and
+the avoidance condition give \(B_W(L_T)=0\) and \(h_0+1=n\).
+The frequency and implication conditions give \(d_0=0,\ s-v=3\).
+The same matching formula now yields \(\eta=3\).
+\end{proof}
+
+One can compute the sole candidate from the four individual columns.
+If \(I(z)\) is the intersection of all members containing \(z\), then
+\(L_T=\bigcup_{z\in T} I(z)\): to omit a coordinate outside the union,
+unite a supplier for each \(z\) that omits that coordinate. When
+\(a,j\) are critical and \(x,y\) are maximal among external labels
+as in Theorem~\ref{th:externalpair}, this formula gives
+\(L_T\cap V=\{x,y\}\). Indeed no critical mark can force a strictly
+less frequent external label, and a maximal external label can force
+no other external label.
+
+For an attainable equality example, let the six labels be
+\(a,j,x,y,p,e\). Use the six generators
+\[
+ \{j\},\quad\{j,p\},\quad\{a,x,p\},\quad\{a,j,y,p\},\quad
+ \{e\},\quad\{a,y,e\}.
+\]
+Their nonempty unions give 16 members. The marked frequencies are
+11 and the two chosen external frequencies are seven. The \(00\)-cell
+consists of \(\{e\}\); the two rows containing \(T\) are
+\(T\cup\{p\}\) and \(T\cup\{p,e\}\). Here \(s=4,v=1,b=1\).
+Only \(Q=T\cup\{p\}\) passes. This illustrates rigidity in an
+ordinary family with a strict majority.
+
+\paragraph{A less restrictive sufficient test.}
+In the smallest-counterexample setting, \eqref{eq:ungraded} already
+gives \(\eta+B_W(Q)\ge |Q|+\delta_x+\delta_y\ge |Q|+2\).
+Consequently a cost at most five suffices to exclude a candidate
+configuration for any \(Q\); at a five-element \(Q\), six suffices.
+For the latter case the cost has a direct test from the four-label
+projection. For \(z=x,y\) form the set of distinct traces
+\[
+  \mathcal D_z=\{R\setm T:R\in\mathcal A,\ z\notin R\},
+  \qquad \beta=\sum_{z\in W}\bigl(|\{R\in\mathcal A:z\notin R\}|
+                                           -|\mathcal D_z|\bigr).
+\]
+For \(p\notin T\) put \(d_z(p)=|\{E\in\mathcal D_z:p\notin E,\
+E\cup\{p\}\in\mathcal D_z\}|\). If \(T\cup\{p\}\) is an actual
+member, then its cost is exactly
+\(\eta+\beta+d_x(p)+d_y(p)\). Indeed, after deleting \(T\), deleting
+\(p\) identifies exactly those pairs of distinct traces, with the
+formal bottom already included. Thus any such \(p\) giving a sum at
+most six excludes this five-element case.
+
+The distinction is attained by doubling the preceding example:
+for each old row \(R\) include \(R\) and \(R\cup\{b'\}\) for a fresh
+coordinate \(b'\). The 32 rows form a union-closed family. Every mixed
+type occurs twice as often, so the matching formula gives \(\eta=6\)
+for the same marks and \(W\), at every \(Q\). At the old five-element
+\(Q\) the projection still distinguishes the two actual \(00\)-rows
+and bottom, so the cost is six. This illustrates the numerical tests;
+the example is not a smallest counterexample.
+
+\subsection{Using coordinate minimality}
+\begin{proposition}\label{pr:externalmatches}
+In a smallest counterexample, each external coordinate \(x\) has at
+least three pairs \(R,R\cup\{x\}\) of actual rows with \(x\notin R\).
+If \(x\) forces a different coordinate \(z\), then
+\(f(z)-f(x)\ge3\).
+\end{proposition}
+\begin{proof}
+Delete coordinate \(x\) from every row and identify equal rows. The
+result is union-closed and empty-set-free because there is no singleton
+row. If there are no pairs, this preserves the row count and surviving
+frequencies on a smaller ground, contradicting the tie-break in
+minimality. Otherwise for any pair with lower endpoint \(R\),
+uniting its upper endpoint with the largest \(x\)-avoider \(T_x\)
+gives \(T_x\cup\{x\}\); thus \(T_x\) is itself a paired lower
+endpoint. It contains every critical label, by the frequency ordering.
+With only one or two pairs the projected size would be \(2t-1\)
+or \(2t-2\). Every critical frequency would drop at least once,
+and all other frequencies were already at most \(t-1\), giving
+a smaller counterexample. Finally, if \(x\) forces \(z\), all paired
+lower endpoints contain \(z\) and omit \(x\); there are only
+\(f(z)-f(x)\) such rows.
+\end{proof}
+
+\begin{corollary}\label{cor:lowermatches}
+In the \(r\le2\) branch of Theorem~\ref{th:externalpair}, each maximal
+external label has at least two paired lower endpoints outside the
+full critical fiber. In particular the branch in which a selected
+maximal label occurs only on full critical rows is excluded.
+\end{corollary}
+\begin{proof}
+Fix such a label \(x\), and let \(b\) and \(l\) count its paired lower
+endpoints inside and outside the full fiber. The only compulsory
+full row avoiding \(x\) is \(T_x\), since \(x\) is maximal among
+external coordinates. Thus \(1\le b\le1+r\le3\). Suppose \(l\le1\).
+The preceding proposition gives \(3\le b+l\le4\), with \(b\ge l\).
+In the projection deleting \(x\), every critical frequency drops by
+at least \(b\), hence stays at most half the new size \(2t-b-l\).
+An external label of original frequency at most \(t-2\) also stays
+at most half. An external label \(z\ne x\) of frequency \(t-1\)
+cannot force \(x\) by Proposition~\ref{pr:externalmatches}. Therefore
+\(z\in T_x\) and loses at least one occurrence, again giving frequency
+at most \(t-2\). This contradicts minimality. Finally, if all \(x\)-rows
+contained \(K\), each paired lower endpoint would still contain \(K\).
+\end{proof}
+
+This is the single-coordinate projection count used by
+\cite[Section 6]{tian}, applied here to an external coordinate at
+arbitrary height; the maximal avoider need not be a coatom. It
+excludes the low-deficit domination case independently of selecting
+\(Q\). In the even below-half regime, any successful square test
+would already give the injection \(\mathcal A\to 11\) of Section 1.
+Theorem~\ref{th:externalpair} guarantees single omissions in its
+range, but it has not been shown to force this injection or to
+contradict the frequency bounds by another argument.
+
+\subsection{How large can the matching cost be at a thin full fiber?}
+For \(b\ge5\) use \(b\) external labels indexed by the vertices of
+the complete graph and one marked label for each of its edges. For
+every nonempty vertex subset \(S\), take the row consisting of the
+vertices in \(S\) and the edges incident with \(S\). The row map
+preserves unions and distinguishes all vertex subsets. All edge labels
+tie for maximum frequency \(3\cdot2^{b-2}\); every vertex label has
+frequency \(2^{b-1}\). The rows supplying all edge labels are precisely
+the full vertex set and the \(b\) one-vertex omissions. In this sense
+the full fiber has zero surplus.
+
+Select two vertices \(W\). A pair of marks has single omissions
+exactly when one mark is the edge on \(W\): every other edge has a
+supplier avoiding \(W\), and those suppliers can be united. Take that
+edge as \(a\) and any other edge as \(j\). All \(j\)-only rows miss
+both vertices of \(W\), so the deficiency is exactly the number of
+\(a\)-only rows missing one of them. If the two edges meet, such a
+row must contain their unshared vertex of \(a\) and avoid both vertices
+of \(j\), giving \(2^{b-3}\) rows. If they are disjoint, choose one
+of the two vertices of \(a\), avoid the other and both vertices of
+\(j\), giving \(2\cdot2^{b-4}\) rows. Hence
+\(\eta=2^{b-3}\) for every admissible choice, regardless of \(Q\).
+These examples have a strict majority, and their generator cover
+number is \(b-1\) for \(\binom b2\) marks: generators correspond to
+single vertices and must cover every edge. Thus a thin full fiber
+and tied maximum marks alone give no constant upper bound on \(\eta\);
+the examples do not satisfy the large generator-cover hypothesis.
+
 \section{Relation to earlier work}
 The two-element injection and identity \eqref{eq:cells} are elementary.
 Tian uses the four cells for a critical pair and develops matching
@@ -1176,6 +1394,7 @@ literature check located no identical statement in these sources.
 Priority and independent review are outstanding.
 
 \begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}\enlargethispage{\baselineskip}
 \bibitem{size} C. Bouchard, \emph{An upper bound for union-closed family
 size}, \href{https://arxiv.org/abs/2511.10608}{arXiv:2511.10608} (2025).
 \bibitem{bouchard} C. Bouchard, \emph{An averaging result for union-closed
