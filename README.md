@@ -24,6 +24,8 @@ Section 11 gives two restrictions in the surplus-at-most-two branch. If covering
 
 Section 12 shows that when four critical coordinates require four generators, every five-element candidate costs at least nine. Under the hypotheses of Corollary 11.6 at most two candidates survive and each costs at least ten. The proof counts rows through all four selected labels that omit the fifth coordinate, and uses the frequencies of both exterior labels to restrict the supporting triples. Existence of a compatible pair of generators in every hypothetical smallest counterexample in this branch remains open. Independently, counting all exterior incidences shows that at least six exterior coordinates are necessary in the large-cover branch, or seven when the cover number equals the number of critical coordinates. With six exterior coordinates and a triangle of critical pair traces the cover number is at most seven. [Section 12 in the paper](papers/prescribed_pair_frequencies.pdf#page=23)
 
+Section 13 excludes the entire six-exterior triangle at arbitrary height by counting unions of exterior pairs within each critical trace. In the surviving star, all but at most three noncentral critical labels must appear with the center on a generator using at most two exteriors. In the four-critical case under the hypotheses of Corollary 11.6, every pair of opposite suppliers needs four additional exteriors outside the selected pair. If all generators have size at most four, the zero-candidate case requires between 13 and 15 + r ground coordinates. With two suppliers on one side, zero surplus is impossible, surplus one forces 13 coordinates, and surplus two allows only 13 or 14. At zero surplus the traces on exterior coordinates forcing a given critical mark form a single chain.
+
 Run the finite checks with Python 3.10 or later. They use only the standard library.
 
 ```sh
@@ -35,6 +37,7 @@ python checks/check_external.py
 python checks/check_transfer_cost.py
 python checks/check_cover_endpoints.py
 python checks/check_missing_images.py
+python checks/check_six_exteriors.py
 ```
 
 The first check enumerates 19, 45, 115 and 309 upper sets at `b = 2, 3, 4, 5`. It also tests a Fano-plane exterior, equality examples with hidden coordinates, and two examples where the strict frequency margin fails. The second check tests 80 sharp examples and 144 further sampled families, including 766 checks of the coordinate switch. The general statements are proved in the manuscript.
@@ -50,6 +53,8 @@ The sixth check tests the member-independent inequality 17,602 times, checks the
 The seventh check tests the counting steps on all 2,271 nonempty full-ground union-closed families of nonempty sets on four labeled coordinates. It checks 30,096 endpoint inequalities and 40,248 bounds for lifting a projected pair, including 7,512 projected pairs without a direct lift. It compares the aggregate bound with independently computed costs on 15 additional families. Separate examples attain the two generator-cover counts and illustrate the failure of five-element member existence when the frequency ordering is dropped.
 
 The eighth check verifies 9,867 missing-image inequalities, including 1,064 strict improvements over the absolute-difference bound. It checks 45 models for the avoiding rows in the two-extra-coordinate case, 87 two-support models, and all 2,926 labeled exterior-pair tables of maximum degree two on five or six vertices. Five explicit families attain the exponential count of rows through the four selected labels that omit the fifth coordinate.
+
+The ninth check enumerates all 32,768 labeled simple graphs on six vertices and verifies the sharp deficit bound and its equality case. It checks 72 union-closed examples of the critical-trace count, including 5,628 distinct large rows counted across the examples. It also checks the small exterior footprints and exhausts the small separating presentations used to bound the ground in the zero-candidate case.
 
 ## Height five and attribution
 

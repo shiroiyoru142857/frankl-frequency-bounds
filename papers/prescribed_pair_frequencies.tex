@@ -53,6 +53,7 @@ maximum exterior frequency in a union-closed realization: it is 17.
 At least six external coordinates are necessary in the large
 generator-cover branch of a smallest counterexample, and at least
 seven when the cover number equals the number of critical coordinates.
+With six external coordinates the critical pair graph cannot be a triangle.
 For an even family and two below-half external frequencies, the
 strict two-label test, whenever successful, determines its marked
 member uniquely and gives an injection of the whole avoiding cell.
@@ -1980,6 +1981,296 @@ Thus the large-cover branch with \(q\le5\), and its \(\gamma=k\)
 subbranch with \(q=6\), are excluded independently of the existence
 or the cost of a marked member. For larger exterior grounds the
 frequency count above does not give an unrestricted contradiction.
+
+\section{Six exterior coordinates and small opposite seeds}
+We first finish the triangle case left by Corollary~\ref{cor:sixtriangle}.
+We keep \(k\ge4,\ \gamma\ge k-1\) and write \(v(R)=|R\cap V|\).
+In this subsection \(q=6\), so the total deficit relative to three
+exterior coordinates per row is
+\[
+ \sum_{R\in\F}(3-v(R))=\Delta=\sum_{z\in V}(t-f(z))\ge6 .
+\]
+
+\begin{lemma}\label{lem:sixgraph}
+Let \(G\) be a simple graph on six vertices. Over the distinct
+nonempty unions \(E\) of its edges, \(\sum_E(3-|E|)\le5\).
+Equality holds exactly for a complete graph on four vertices with
+two isolated vertices.
+\end{lemma}
+\begin{proof}
+Only edges contribute positively. Write \(m\) for their number.
+For \(m\le5\) the claim follows at once. At \(m=6\) the full support
+has size at least four; at \(m=7\) it has size at least five.
+This gives the required corrections of one and two, respectively.
+For \(m\ge8\), let \(u\) count the four-subsets inducing at least four
+edges. Each such subset has no isolated vertex and hence is an edge
+union. Counting incidences of edges with four-subsets gives
+\(6m\le3(15-u)+6u\), whence \(u\ge2m-15\).
+The full support still has size at least five and is distinct from
+these \(u\) unions. The net contribution is at most
+\(m-u-2\le13-m\le5\). For equality one must have \(m=6,7,8\):
+even five edges have a union of size at least four. At seven or eight
+edges equality requires support of size five. On five vertices each
+edge belongs to three four-subsets, so at least
+\(\lceil(3m-15)/3\rceil=m-5\) four-subsets induce at least four
+edges. These and the full five-set give deficit at most three.
+At six edges equality requires support of size four.
+The four-clique has six edges, four triples
+of weight zero and one four-set of weight minus one.
+\end{proof}
+
+\begin{theorem}\label{th:sixcore}
+With six exterior coordinates the graph of two-critical generator
+traces is a star. Choose a center \(c\). Among the other \(k-1\)
+critical labels, at most three fail to occur with \(c\) on a
+generator having at most two exterior coordinates. These conclusions
+hold without a bound on the full-fiber surplus or on height.
+\end{theorem}
+\begin{proof}
+Let \(D\) be a collection of critical edges containing the traces of
+all two-critical generators with at most two exteriors. Write
+\(\mathcal C\) for the distinct unions of edges of \(D\), including
+the empty union, and \(b=|\mathcal C|\). For each nonempty
+\(C\in\mathcal C\), the exterior pairs in rows with critical trace
+exactly \(C\) form a graph on \(V\). Every nonempty union of its
+edges occurs with the same critical trace. Set aside precisely those
+rows. Their total deficit is at most \(5(b-1)\) by
+Lemma~\ref{lem:sixgraph}, including the compensating larger unions.
+
+Let \(h_E\) count triples consisting of one critical label and the
+exterior pair \(E\). As in Theorem~\ref{th:fewexteriors},
+\(h_E\le2\), \(\sum h_E\le6\) and \(\sum(2^{h_E}-1)\le9\).
+Each remaining two-exterior row with pair \(E\) needs a nonempty
+selection of these triples: without them its trace would be a
+nonempty union of edges of \(D\) and it would already be set aside.
+Indeed a generator below the row has at least three elements and
+at most two critical labels. Its only other possible trace is a
+critical edge. Thus the number of remaining two-exterior rows is
+at most \(9b\), by specifying an edge union and a nonempty selection
+of singleton-critical triples. There are at most four one-exterior
+rows, by Theorem~\ref{th:fewexteriors}. If \(L\) distinct rows with
+at least four exteriors are exhibited outside the set-aside rows,
+then
+\begin{equation}\label{eq:sixnet}
+  6\le\Delta\le 2N_1+5(b-1)+9b-L,\qquad N_1\le4.
+\end{equation}
+
+First suppose the graph is a triangle and take all its edges for
+\(D\), giving \(b=5\). Let \(I\) be the other \(k-3\) critical
+labels. For \(i\in I\), all generators supplying \(i\) have
+singleton critical trace. Their collective exterior support has
+size at least four. Indeed, for each exterior \(v\) one can supply
+\(i\) in \(T_v\), and each supplier needs at least two exteriors.
+A support of size three would require all three exterior pairs as
+triples through \(i\), contrary to Vaughan's theorem after adjoining
+bottom. A support of size at most two cannot avoid each of its
+coordinates. If \(k\le6\), the twelve-element theorem already
+applies. Otherwise \(|I|\ge4\).
+For each nonempty \(J\subseteq I\), unite all suppliers of its
+labels. For each \(C\in\mathcal C\), add witnesses for its edges.
+These rows have distinct traces \(J\cup C\), each outside
+\(\mathcal C\), and at least four exteriors. Thus \(L\ge15b\),
+which would give \(\Delta\le 2N_1-5-b<6\).
+
+The edge-free case is ruled out by Theorem~\ref{th:fewexteriors}.
+In the remaining star case take \(D\) to consist exactly of the
+edges realized by generators with at most two exteriors. Let \(I\)
+be the labels other than \(c\) and the endpoints adjacent to it in
+\(D\). For each \(i\in I\), its suppliers now have critical traces
+\(\{i\}\) or \(\{c,i\}\). Their collective exterior support still
+has size at least four. A supplier with at most two exteriors must
+have singleton critical trace by the definition of \(I\). Thus the
+same three-pairs argument applies on a support of size at most
+three, including when some suppliers have two critical labels.
+Unite all suppliers for a nonempty \(J\subseteq I\), then add
+witnesses for \(C\in\mathcal C\). The trace on \(I\) recovers \(J\).
+For fixed \(J\), the trace on the neighbors in \(D\) recovers \(C\),
+since each nonempty edge union in a star is its neighbor subset
+together with \(c\). This works also for \(D=\varnothing\).
+Thus \(L\ge b(2^{|I|}-1)\); \(|I|\ge4\) contradicts
+\eqref{eq:sixnet} as above.
+\end{proof}
+
+\subsection{A restriction that also applies with zero candidates}
+Return to \(k=\gamma=4\) and the hypotheses of
+Corollary~\ref{cor:fourcandidates}. Retain the notation of
+Theorem~\ref{th:oppositeseeds}: \(G_x,G_y\) are opposite generators
+avoiding \(a\), their union \(S\) has critical trace \(\{b,c\}\),
+with \(b\) from \(G_x\) and \(c\) from \(G_y\), and \(d\) is the
+fourth critical label. Put \(P=(S\cap V)\setm\{x,y\}\).
+
+\begin{theorem}\label{th:fouroutside}
+Every such pair satisfies \(|P|\ge4\). In particular every row
+avoiding \(a\) and containing \(x,y\) has at least eight elements,
+even when there are no five-element candidates.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{th:oppositeseeds} gives \(|P|\ge3\); suppose \(|P|=3\).
+The traces outside \(S\) in the augmented \(a\)-avoiding family
+are \(\varnothing,\{d\}\), and possibly \(\{d\}\cup Z\) for a
+nonempty exterior block \(Z\), by the proof of that theorem.
+
+If there is no such block, a row avoiding \(W=\{x,y\}\) can use
+only the exteriors \(P\), since it avoids \(a\). It needs at least
+two exteriors. With exactly two, it is a union of singleton-critical
+triples on that pair. There are at most three such rows in total:
+a repeated pair uses the entire triple allowance of both its
+coordinates, preventing any other pair on three vertices; in the
+absence of a repeat each pair gives at most one row. With all of
+\(P\), at most eight critical traces on \(b,c,d\) are available.
+This bounds the number of \(W\)-avoiders by eleven. But \(k=4\)
+forces \(q\ge9\) by the twelve-element theorem. The full staircase
+and the \(d_0\) additional \(a\)-free double-containing rows give
+at least \(q-1+d_0+\delta_x+\delta_y\ge12\) avoiders, since
+\(d_0\ge2\) by Theorem~\ref{th:covercost}.
+
+If \(Z\ne\varnothing\), the three rows above \(S\) exhaust \(d_0\),
+so every \(a\)-free row containing \(x,y\) contains \(S\).
+For each \(p\in P\), either all \(a\)-free \(x\)-rows or all
+\(a\)-free \(y\)-rows contain \(p\): two opposing exceptions could
+be united. In the first case choose a generator supplying \(b\)
+inside \(T_p\). It avoids \(a\) and \(d\) since its critical trace
+is a singleton. It avoids \(x\) by the choice of side, and avoids
+\(y\) since \(I_x,I_y\) are disjoint. It cannot meet \(Z\), whose
+occurrence in an \(a\)-free row requires \(d\). Its size is at least
+three, so it is exactly \(\{b\}\cup(P\setm\{p\})\).
+On the other side one obtains the same statement with \(c\).
+The three choices of \(p\) yield three distinct triples on the
+five coordinates \(\{b,c\}\cup P\). Morris's theorem
+\cite[Theorem 1(a)]{morris} applied after adjoining bottom gives
+a strict majority. This also excludes the second case.
+\end{proof}
+
+Thus a pair of opposite suppliers of size at most four each can only
+survive if both have size four and their two exterior coordinates
+outside \(W\) are disjoint. If a supporting triple occurs on one
+side, every supplier on the other side has at least three exterior
+coordinates outside that triple and \(W\), hence has size at least
+five.
+
+\begin{corollary}\label{cor:smallseedclass}
+Under the same hypotheses, if every \(a\)-free generator supplying
+\(x\) or \(y\) has size at most four, there are no five-element
+candidates. Up to interchanging the sides, there is exactly one such
+supplier on the \(x\) side and either one or two on the \(y\) side.
+In the latter case the two \(y\)-generators differ only in their
+critical label, and \(T_a\) has exactly six external coordinates.
+\end{corollary}
+\begin{proof}
+All the suppliers are four-sets. The union of their exterior pairs
+outside \(W\) on the \(x\) side is disjoint from the corresponding
+union on the \(y\) side, by Theorem~\ref{th:fouroutside}. The
+critical supports on the two sides are also disjoint. Thus a union
+of opposite suppliers recovers both of them. Each such union has
+two critical labels, whereas \(T_a\) has three and also contributes
+to \(d_0\). The product of the two positive supplier counts is at
+most \(d_0-1\le2\). There is no supporting triple.
+
+If there are two unions \(S_1,S_2\), each has size eight. They are
+incomparable, so \(S_1\cup S_2=T_a\) because these three exhaust
+the \(a\)-free rows containing \(W\). Their critical traces must
+differ. For each \(S_i\), adjoining just the missing critical label
+also gives an actual row, by the trace argument in
+Theorem~\ref{th:oppositeseeds}. That row must be \(T_a\), so the
+two unions have precisely the same exterior coordinates. Disjointness
+of the two sides' exterior pairs recovers the common exterior
+part of both \(y\)-generators.
+\end{proof}
+
+\begin{lemma}\label{lem:smalltraces}
+Let nonempty sets of size at most two cover \(n\) points and separate
+each pair of points (some set contains exactly one of the two).
+If their nonempty unions number at most \(n+3\), then \(n\le4\).
+At \(n=4\) there are at least six such unions.
+\end{lemma}
+\begin{proof}
+In an irredundant cover of size \(h\), private points distinguish
+\(2^h-1\) nonempty unions and \(h\ge\lceil n/2\rceil\).
+This suffices for \(n\ge7\); at \(n=5,6\) only \(h=3\) remains.
+At five points a three-set cover consists either of two disjoint
+pairs and a singleton, or of two intersecting pairs and a third
+pair disjoint from both. In either case a disjoint pair \(E\) is
+split by a supplier \(A\) outside the cover. Some other cover set
+adds a point to \(A\), since \(A\) has at most one point outside
+\(E\). This gives two distinct unions splitting \(E\), beyond the
+original seven. At six points there are three disjoint cover pairs.
+Adjoining subcollections of the other two pairs to \(A\) gives
+four distinct new unions, still splitting \(E\).
+Finally, for \(n=4\) an irredundant cover either has at least three
+sets or consists of two disjoint pairs \(E,F\). In the latter case
+a supplier meeting both pairs in one point gives three more unions
+by adjoining neither pair or one of the two. If no such supplier
+exists, separation forces a singleton in each pair; the two
+singletons and their union again give three more.
+\end{proof}
+
+\begin{proposition}\label{pr:forcedchain}
+For a critical \(a\) put \(L=V\setm T_a\), and let
+\(\mathcal E=\{R\cap L:R\in\F,\ a\in R\}\). Then
+\(\varnothing,L\in\mathcal E\), \(|\mathcal E|\le |L|+1+r\), and
+each coordinate in \(L\) labels a unit pair in \(\mathcal E\).
+At \(r=0\), \(\mathcal E\) is a chain containing one set of every
+size from zero to \(|L|\). In particular, a generator containing
+\(a\) supplies all of \(L\) if \(L\ne\varnothing\).
+\end{proposition}
+\begin{proof}
+Every coordinate \(u\) has a unit pair in \(\F\): in its absence,
+deleting \(u\) would preserve distinctness and the frequencies of
+the surviving coordinates on a smaller ground. There are no singleton
+members. Union of an upper endpoint with \(T_u\) gives
+\(T_u\cup\{u\}\). In particular \(T_a\cup\{a\}\) supplies the
+empty trace and \(U\) supplies \(L\). Each trace \(E\in\mathcal E\)
+lifts by union with \(T_a\) to the distinct full row
+\(T_a\cup\{a\}\cup E\). For \(z\in V\cap T_a\) the compulsory
+row \(T_z\) is not a lift. Subtracting these \(q-|L|\) rows proves
+the bound. For \(u\in L\), \(T_u\) contains \(T_a\) and all critical
+labels. Project its unit pair to obtain the claimed edge.
+
+Put \(n=|L|\). Select one unit edge in each direction. These \(n\)
+edges form a forest, since in a cycle every changed coordinate has
+to change back. At \(r=0\) there are at most \(n+1\) vertices, so
+the forest on \(\mathcal E\) is a tree. The path from \(\varnothing\)
+to \(L\) uses every direction; it exhausts the tree and only adds
+coordinates. Finally each \(u\in L\) forces \(a\). A generator
+supplying the last coordinate on the chain contains \(a\), and its
+trace must be \(L\).
+\end{proof}
+
+\begin{corollary}\label{cor:boundedground}
+Under Corollary~\ref{cor:smallseedclass}, if all generators have size
+at most four, the ground has between thirteen and \(15+r\) coordinates.
+In the two-supplier case on one side, surplus zero is excluded,
+surplus one forces thirteen coordinates, and surplus two allows
+only thirteen or fourteen.
+\end{corollary}
+\begin{proof}
+Write \(L=V\setm T_a\). All its coordinates force \(a\).
+The nonempty traces of \(a\)-generators on \(L\) cover \(L\);
+they separate it, since a row distinguishing two of its coordinates
+has a generator supplying one and missing the other, necessarily an
+\(a\)-generator. These traces have size at most two because an
+\(a\)-generator already contains \(a\) and a label of \(W\).
+Every nonempty union of these traces occurs on an \(a\)-row.
+By Proposition~\ref{pr:forcedchain} at most \(|L|+r\) nonempty traces
+are available. Lemma~\ref{lem:smalltraces} gives \(|L|\le4\);
+at \(r=1\) four points would require six nonempty traces and only
+five are available. At \(r=0\) a single \(a\)-generator supplies
+all of \(L\) if nonempty, giving \(|L|\le2\). Thus
+\(|L|\le2+r\) throughout.
+
+Each opposite seed union has six exteriors. All other exteriors of
+\(T_a\) form the possible block \(Z\) of Theorem~\ref{th:oppositeseeds}.
+If it is nonempty, an \(a\)-free generator supplying any of its
+coordinates contains \(d\) and the whole block, whence \(|Z|\le3\).
+This gives \(k+q\le4+6+3+2+r=15+r\). In the two-supplier case
+Corollary~\ref{cor:smallseedclass} removes the three extra positions.
+The lower bound is the twelve-element theorem applied after adjoining
+bottom.
+\end{proof}
+
+This bounds the ground for a zero-candidate subcase independently of
+height. The existence of such a family within these bounds and the
+case of unbounded generators remain open.
 
 \section{Relation to earlier work}
 The two-element injection and identity \eqref{eq:cells} are elementary.
