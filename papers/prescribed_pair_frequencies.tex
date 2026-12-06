@@ -18,7 +18,7 @@
 \setlength{\emergencystretch}{2em}
 \title{\bfseries Prescribed pair frequencies in union-closed families\\[3pt]
   \large Exterior ranks and the structure of equality}
-\author{}\date{Research manuscript \(\cdot\) 26 November 2026}
+\author{}\date{Research manuscript \(\cdot\) 6 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -36,7 +36,13 @@ A rank-three specialization gives \(3^b+2^{b+1}+2\) labeled equality
 families on the same marked ground. With one extra height step, a
 coordinate varying within a trace fiber can replace one of the two marks
 under a containment condition. A sharp bound shows the original pair's
-margin can be arbitrarily negative already at height six.
+margin can be arbitrarily negative already at height six. We give a
+local repair using rows that omit internal coordinates. For the two
+most frequent coordinates in a separating family, when each exceptional
+row misses at most one of \(v\) varying coordinates, the absence of a
+strict majority forces a matching deficiency of at least \(v^2\).
+For an arbitrary marked interval we give the corresponding bound with
+an explicit correction counting repeated omissions in the avoiding traces.
 \end{abstract}
 
 \section{Two specified coordinates}
@@ -423,6 +429,294 @@ Already with rank three and \(s=1\), the original pair's margin is
 frequencies stay \(2|\LL|\) and \(|\LL|\) while the family grows.
 Theorem~\ref{th:switch} still supplies a majority in that example.
 Thus switching coordinates is essential to extending this argument.
+
+\section{Omissions at the two most frequent coordinates}\label{sec:overlap}
+Retain the one-extra-step hypotheses of Section 6, including the absence
+of an actual double avoider of empty trace. Use \(ij\) to denote the
+cell of the two marks with membership bits \(i,j\), and put
+\(L=|\LL|\), \(Z=Q\setm\{a,j\}\). An \emph{exceptional row} is a
+member of cell \(11\) missing at least one label of \(Q\). Write \(C\)
+for their number, so \(N_{11}=L+C\). Let \(V\subseteq Z\) consist of
+the coordinates varying in some \(00\)-fiber. The formal bottom is
+excluded from all frequency counts.
+
+\subsection{Using an exceptional row to separate a collision}
+In a multiple fiber of trace \(E\), each proper row \(X\subsetneq M_E\)
+has a nonempty block \(B_X=M_E\setm X\subseteq V\). These blocks are
+pairwise disjoint within the fiber: two distinct proper rows join to
+\(M_E\). Say that \(X\) has a local witness if some \(11\)-row \(S\)
+has \(\tr S\subseteq E\) and misses a label of \(B_X\).
+
+\begin{theorem}[Local repair]\label{th:localrepair}
+If every proper row of every multiple \(00\)-fiber has a local witness,
+then \(f(a)+f(j)\ge m+1\), regardless of the number of exceptional
+rows. More generally, put \(g=|\LL\setm\tr(\HH)|\), and let \(b_0\)
+count the proper rows of multiple fibers without a local witness. Then
+\[
+ f(a)+f(j)-m\ \ge\ 1+g-b_0.
+\]
+\end{theorem}
+\begin{proof}
+Reserve \(Q\cup E\) for the top of each attained fiber, including
+bottom at the empty trace. Every missing trace provides an additional
+canonical \(11\)-row. For a witnessed \(X\), use \(X\cup S\) instead.
+This is an exceptional row of trace \(E\). It misses a label of \(B_X\)
+that belongs to every other proper row in the same fiber. Consequently
+the assigned rows are distinct for different \(X\), also when the same
+witness is used several times. Rows from different traces cannot
+collide. Thus \(N_{11}\ge N_{00}+1+g-b_0\); use \eqref{eq:cells}.
+\end{proof}
+
+Now suppose \(\F\) is separating and \(t=f(a)\ge f(j)\ge f(x)\)
+for every other coordinate \(x\). Put \(k=t-f(j)\), \(d=m-2t\),
+\(y=N_{01}\), and \(\delta_x=t-f(x)\). Then \(N_{10}=y+k\),
+\(t=y+k+L+C\), and \(N_{00}=L+C+d+k\).
+For every \(u\ne a,j\) the largest row \(T_u\) avoiding \(u\) contains
+both marks. Indeed, if all rows containing a mark also contained \(u\),
+the frequency ordering would force identical columns. Unite
+avoiding rows supplying the marks. Distinct \(u\) give distinct \(T_u\)
+since their avoiding ideals have different columns. In particular the
+\(|Z|\) rows \(T_z\) for \(z\in Z\) are distinct exceptions, so
+\begin{equation}\label{eq:canonicalexception}
+ C\ge |Z|.
+\end{equation}
+This is the maximal-avoider argument of Tian \cite[Section 2]{tian},
+localized to exceptions inside \(Q\). For \(E=D\), \(T_z\) supplies
+a local witness for any \(z\in B_X\). In a family with \(d\ge0\) at
+least \(1+g+d+k\) proper rows must lack a local witness, all at proper
+exterior traces.
+
+\subsection{How much omission a coordinate requires}
+For \(z\in V\) write \(u_z,\ell_z,r_z,w_z\) for its omission counts
+in cells \(00,10,01,11\), respectively. By Lemma~\ref{lem:absorb},
+all multiple-fiber tops contain \(z\), and at most one row in each
+nonempty trace fiber can miss it. Set \(s_z=L-1-u_z\ge0\).
+Every row omitting \(z\) lies in \(T_z\), so also
+\[
+ s_z\ge L-|\{E\in\LL:E\subseteq\tr T_z\}|.
+\]
+Counting all omissions of \(z\) gives the exact mixed-cell identity
+\begin{equation}\label{eq:mixedoverlap}
+ \ell_z+r_z-(y+k)=1+d+(C-w_z)+\delta_z+s_z .
+\end{equation}
+Indeed \(m-f(z)=u_z+\ell_z+r_z+w_z\) and \(t=y+k+L+C\).
+In particular when \(d\ge0\), every injection from \(01\) to \(10\)
+pairs rows that both omit \(z\) at least as many times as the
+right side of \eqref{eq:mixedoverlap}. Each exceptional row \emph{containing}
+\(z\) increases that requirement by one.
+
+\begin{proposition}[Exterior capacity for a missing witness]\label{pr:escape}
+For \(e\in D\) let \(L_e\) count the canonical \(11\)-rows containing
+\(e\) and \(H_e\) the actual \(00\)-rows containing it. If \(X\) at
+trace \(E\) has no local witness, then every \(z\in B_X\) satisfies
+\[
+ \sum_{e\in D\setm E}\bigl(f(e)-L_e-H_e\bigr)
+       \ \ge\ 1+C+d+\delta_z+s_z .
+\]
+In particular \(t\) may replace each \(f(e)\) on the left to give a
+criterion using a common upper bound on exterior frequencies; indeed
+even \(t-k=f(j)\) is an upper bound there.
+\end{proposition}
+\begin{proof}
+Among rows with trace contained in \(E\) there is no \(11\)-row
+missing \(z\). Thus for at least one mark \(i\), every row containing
+\(i\) and missing \(z\) has exterior meeting \(D\setm E\); otherwise
+two local suppliers would unite to a witness. The number of these
+escaping rows equals \(f(i)-f(z)\) plus the number of \(z\)-rows
+missing \(i\). The first term is at least \(\delta_z-k\); the latter
+count includes \(N_{00}-u_z=1+C+d+k+s_z\) rows.
+For each exterior \(e\), the \(L_e\) canonical and \(H_e\) avoiding
+rows are disjoint and supply no escaping row: the former contain \(z\),
+the latter miss \(i\). Sum the remaining capacities over \(D\setm E\).
+\end{proof}
+
+\subsection{A matching bound for simultaneous omissions}
+Choose nonempty \(W\subseteq V\), \(v=|W|\). For an exceptional row
+\(S\) put \(b_S=|W\setm S|\). Let \(I_W=\sum_S b_S\) and let
+\(\omega\) be the largest \(b_S\), with value zero if there are no exceptions.
+On the two mixed cells form a bipartite graph: a pair \(X,Y\) is an
+edge if \(W\subseteq X\cup Y\). Let \(\nu\) be its maximum matching
+size and \(\eta=y-\nu\). Thus \(\eta\) is the smallest number of
+pairs failing to cover \(W\) in an injection from \(01\) to \(10\).
+
+\begin{theorem}[Omission overlap]\label{th:overlap}
+For the two most frequent marks as above,
+\begin{align}
+ \omega\eta
+ &\ge v(1+d)+vC-I_W+\sum_{z\in W}(\delta_z+s_z),\label{eq:omega}\\
+ \omega(C+\eta)
+ &\ge v(C+1+d)+\sum_{z\in W}(\delta_z+s_z).\label{eq:blocksize}
+\end{align}
+If \(d\ge0\) and each exceptional row misses at most one label of
+\(W\), then
+\begin{equation}\label{eq:square}
+ \eta\ge v+(v-1)|Z|+\sum_{z\in W}(\delta_z+s_z)\ge v^2 .
+\end{equation}
+In particular a matching of size greater than \(y-v^2\) in this case
+forces a strict majority. Without the single-omission restriction,
+\eqref{eq:blocksize} gives a lower bound on the largest simultaneous
+omission in an individual \(11\)-row.
+\end{theorem}
+\begin{proof}
+Extend a maximum matching to an injection from \(01\) into \(10\);
+all \(\eta\) added pairs fail to cover \(W\).
+Their unions belong to \(11\). Count, with multiplicity, the labels
+missed by paired unions. There are at most \(\omega\eta\) incidences.
+For each \(z\), at most \(y+k-\ell_z\) of the \(r_z\) omitting
+\(01\)-rows can receive a partner containing \(z\). Sum
+\eqref{eq:mixedoverlap} and use
+\(\sum_{z\in W} w_z=I_W\). This proves \eqref{eq:omega}.
+Now \(I_W\le\omega C\) proves \eqref{eq:blocksize}.
+For \(\omega\le1\) use \(C\ge|Z|\ge v\) and \(d\ge0\).
+\end{proof}
+
+\begin{corollary}[A test using exterior traces]\label{cor:forcedpartners}
+For \(i=10,01\) let \(P_i\) count the rows in that cell containing \(W\),
+and let \(\mathcal U_i\) consist of the traces \(E\cup\tr X\) as \(E\)
+ranges over multiple avoiding traces and \(X\) over cell \(i\).
+Then \(P_i\ge|\mathcal U_i|\) and
+\(\eta\le\max(0,y-P_{10}-P_{01})\). In particular, if \(d\ge0\)
+and \(\omega\le1\), then
+\[
+ y\ \ge\ |\mathcal U_{10}|+|\mathcal U_{01}|+
+       v+(v-1)|Z|+\sum_{z\in W}(\delta_z+s_z)
+ \ \ge\ v^2+2 .
+\]
+\end{corollary}
+\begin{proof}
+Each \(M_E\) at a multiple trace contains \(V\) by Lemma~\ref{lem:absorb}.
+The rows \(X\cup M_E\) contain \(W\), stay in the cell of \(X\),
+and realize all the traces in \(\mathcal U_i\).
+Every row containing \(W\) can pair with any opposite row. First
+match as many of the \(y-P_{01}\) short-side rows missing part of \(W\)
+as possible with the \(P_{10}\) long-side rows containing \(W\).
+There remain enough long-side vertices to match every one of the
+\(P_{01}\) short-side rows containing \(W\). This gives the bound on
+\(\eta\). Under the stated hypotheses \eqref{eq:square} makes
+\(\eta>0\), so both mixed cells are nonempty; \(W\ne\varnothing\)
+ensures there is a multiple trace. Thus each trace count is at least one.
+\end{proof}
+
+There is also an order restriction on overlap. For \(x,z\in W\),
+\(x\ne z\), \(f(x)\le f(z)\) forces \(z\in T_x\) by separation.
+The distinct exceptional rows \(T_x\) consequently give
+\[
+ vC-I_W\ \ge\ \binom v2+
+  |\{\{x,z\}\subseteq W:x\ne z,\ f(x)=f(z)\}|.
+\]
+This can strengthen \eqref{eq:omega} when some exceptional rows
+have large omissions.
+
+If \(\omega\le1\) and \(\ell_z+r_z>y+k\) for every \(z\in W\)
+(in particular if \(\omega\le1\) and \(d\ge0\)), the mixed omissions have a
+further structure. Join two labels \(z,z'\in W\) by an edge whenever
+a \(10\)-row misses both. The resulting graph \(G\) is a threshold graph:
+\[
+ \{z,z'\}\in E(G)\quad\Longleftrightarrow\quad
+                    \ell_z+\ell_{z'}>y+k .
+\]
+In fact, omission of both labels on both mixed sides would give a
+forbidden exceptional union. An edge therefore gives
+\(r_z+r_{z'}\le y\), whence \(\ell_z+\ell_{z'}>y+k\) by
+the two strict excesses. Conversely, this strict inequality supplies
+a \(10\)-row by pigeonhole. For a nonedge \(\ell_z+\ell_{z'}\le y+k\)
+and \(r_z+r_{z'}>y\), so some \(01\)-row misses both. The two sides
+thus realize complementary pair-omission graphs.
+
+\paragraph{A family with exceptions and an irreducible \(Q\).}
+Take \(Q=\{a,j,z\}\), \(A=\{a\}\), \(D=\{p,q\}\).
+The table lists all possible internal parts at each exterior trace;
+juxtaposition denotes a set of labels.
+\[
+\begin{array}{c|l}
+ E& R\cap Q\\ \hline
+ \botset & a,\ ajz\\
+ p & \botset,\ a,\ aj,\ z,\ az,\ ajz\\
+ q & j,\ aj,\ ajz\\
+ pq & j,\ aj,\ jz,\ ajz
+\end{array}
+\]
+Each section is closed under unions, and joining entries in two sections
+lands in the section indexed by the union. The 15 rows have frequencies
+\((10,10,7,10,7)\) on \((a,j,z,p,q)\). Their height is five, witnessed
+by \(p<pz<apz<ajzp<ajzpq\), and there are only five coordinates.
+The avoiding generators have trace \(p\); the only multiple fiber is
+at \(p\). Its proper row has local witness \(ajp\). Three \(11\)-rows
+omit \(z\), so the containment hypothesis of Theorem~\ref{th:switch}
+fails. Theorem~\ref{th:localrepair} applies. For \(W=\{z\}\) one gets
+\(C=3,\ y=3,\ \ell_z=r_z=2,\ s_z=2,\ \eta=1\).
+Equation \eqref{eq:omega} is tight and certifies \(2t-m\ge5\).
+Adjoining a disjoint Boolean factor to the family with bottom and then
+removing the product bottom gives examples at all heights at least
+five. The old frequencies scale by the size of the factor; each new
+coordinate occurs in half the product including bottom, below the two
+old maxima. New avoiding generators are the new Boolean singleton
+atoms, and each multiple fiber still has the witness \(ajp\).
+
+\subsection{A correction for repeated omissions at arbitrary height}
+Let \(\F\) now be any finite separating union-closed family of nonempty
+sets, choose its two most frequent marks as above, and take \emph{any}
+member \(Q\) containing them. We drop the assumptions on height, ranks,
+generators and the empty trace. Choose any nonempty \(W\subseteq Z\).
+For \(z\in W\) and \(E\in\LL\) let \(n_z(E)\) count actual \(00\)-rows
+at \(E\) missing \(z\). Let \(h_z\) count nonempty traces in \(\LL\)
+with \(n_z(E)=0\). Define the repeated-omission count
+\[
+ b_z=n_z(\botset)+\sum_{E\in\LL,\ E\ne\botset}\max(0,n_z(E)-1),
+ \qquad B_W=\sum_{z\in W} b_z .
+\]
+The empty trace has no free allowance, and the other traces each have
+one. Counting those allowances gives \(L-1-u_z=h_z-b_z\).
+
+\begin{theorem}[Frequency bound at arbitrary height]\label{th:allheight}
+With the preceding conventions,
+\[
+ \omega\eta+B_W\ \ge\
+ v(1+d)+vC-I_W+\sum_{z\in W}(\delta_z+h_z).
+\]
+In particular, if every coordinate has frequency at most \(m/2\)
+and each \(11\)-row misses at most one label of \(W\), then
+\begin{equation}\label{eq:ungraded}
+ \eta+B_W\ \ge\ v(1+d)+(v-1)|Z|+\sum_{z\in W}(\delta_z+h_z)
+ \ \ge\ v^2 .
+\end{equation}
+Thus even at unbounded height, if the observed \(\eta+B_W<v^2\) under
+single omissions, some coordinate is a strict majority. More generally
+the first lower bound in \eqref{eq:ungraded} with \(d\) replaced by zero
+also suffices as a threshold.
+\end{theorem}
+\begin{proof}
+Counting omissions in the four cells as in \eqref{eq:mixedoverlap}
+gives \(\ell_z+r_z-(y+k)=1+d+C-w_z+\delta_z+h_z-b_z\).
+Choose a maximum matching and extend it to an injection from \(01\)
+to \(10\). At most \(\omega\eta\) labels, with multiplicity, are
+missed by its paired unions. Each \(z\) contributes at least
+\(\ell_z+r_z-(y+k)\). Sum the inequalities and use \(\sum w_z=I_W\).
+The maximal avoiders \(T_z\) still give \(C\ge |Z|\), since that argument
+uses only separation, the frequency ordering and union closure.
+When \(\omega\le1\) use \(I_W\le C\) and \(\omega\eta\le\eta\).
+\end{proof}
+
+The correction can be nonzero even in equality examples. In the
+Boolean extension of the table above, now put \emph{all} new labels
+inside the marked member, taking \(Q'=Q\cup D'\), where \(D'\) is
+the Boolean ground. Write \(n=2^{|D'|}\) and take \(W=\{z\}\).
+The exterior lattice still has four traces, at every height \(5+|D'|\).
+The counts of \(00\)-rows missing \(z\) at \(\varnothing,p,q,pq\)
+are \(n-1,n,0,0\). Thus \(b_z=2(n-1)\) and \(h_z=2\).
+The other counts are \(d=-4n-1,\ \delta_z=3n,\ C=7n-4,\ I_W=3n\).
+Both mixed cells have \(3n\) rows, with \(2n\) missing \(z\) on each
+side. Pair the \(n\) containing rows on either side with omitting rows
+on the other to attain \(\eta=n\). The general inequality is an
+equality, with both sides \(3n-2\). For \(n>1\) there are actual
+avoiders inside \(Q'\), and the height exceeds the rank-two bound of
+Section 6.
+
+The remaining question in this approach is whether some choice of
+\(Q,W\) must have too few repeated omissions and unmatched pairs to
+satisfy these inequalities in a smallest counterexample. The arguments
+give neither such a choice in general nor an exclusion of all patterns
+with large simultaneous omissions.
 
 \section{Relation to earlier work}
 The two-element injection and identity \eqref{eq:cells} are elementary.

@@ -8,14 +8,21 @@ The paper gives a rank condition under which adjoining a marked member embeds th
 
 Section 6 allows one additional chain step at any exterior rank. If a trace fiber is multiple, a coordinate varying within it belongs to the top of every multiple fiber. A containment condition then lets that coordinate replace one of the original marks to recover a strict majority. The section also gives the optimal bound for retaining the original pair with any number of extra steps. At height six its frequency margin can already be arbitrarily negative. The case of two maximum-frequency marks illustrates the remaining obstruction.
 
+Section 7 uses double-containing rows that omit part of the marked set to distinguish double avoiders at the same exterior trace. Theorem 7.1 gives a strict majority if every collision has a local witness. For the two most frequent coordinates, whose frequencies may differ, Theorem 7.3 bounds how many omitted labels must occur together. Corollary 7.4 gives a test using only mixed-cell sizes, trace counts and frequency deficits.
+
+Theorem 7.5 applies at arbitrary height to any member containing the two marks in a separating family. Choose `v` hidden labels. Let `η` be the number of rows on the smaller mixed side left unmatched when each matched union must contain all chosen labels. Count repeated omissions in the double-avoiding cell, allowing one omission per chosen label at each nonempty exterior trace and none at the empty trace. If each double-containing row misses at most one chosen label, the absence of a strict majority forces `η + repeated omissions ≥ v²`. The full inequality also treats larger simultaneous omissions. The paper gives equality examples of unbounded height with fixed exterior rank two. Finding a choice of labels and marked set that forces a contradiction in every hypothetical counterexample remains open.
+
 Run the finite checks with Python 3.10 or later. They use only the standard library.
 
 ```sh
 python checks/check_pair.py
 python checks/check_slack.py
+python checks/check_omissions.py
 ```
 
 The first check enumerates 19, 45, 115 and 309 upper sets at `b = 2, 3, 4, 5`. It also tests a Fano-plane exterior, equality examples with hidden coordinates, and two examples where the strict frequency margin fails. The second check tests 80 sharp examples and 144 further sampled families, including 766 checks of the coordinate switch. The general statements are proved in the manuscript.
+
+The third check exhausts the 2,039 separating union-closed families of nonempty sets with full union on four labeled coordinates. Testing all eligible top pairs, marked members and nonempty hidden subsets in these families, plus four Boolean extensions of the table in Section 7, gives 15,424 checks of the unrestricted inequality. In 1,293 of those checks the repeated-omission correction is positive. A separate enumeration of 26,984 families with prescribed trace sections and a comparison with brute-force matching on 1,100 abstract instances check the local and matching arguments.
 
 ## Height five and attribution
 
@@ -28,4 +35,4 @@ Height counts members of a strict inclusion chain. For a family without the empt
 
 ## 研究范围
 
-高度五的完整结果归于清水公开的证明。这里研究两个指定坐标的频率和、等号族，以及投影为何会在更高的情形失效。任意高度部分给出带条件的结论；推导一般反例一定满足这些条件，仍是本路线的缺口。
+高度五的完整结果归于清水公开的证明。这里研究两个指定坐标的频率和、等号族，以及投影为何会在更高的情形失效。定理 7.5 给出了任意高度的遗漏计数不等式。目前仍缺少一个选择标记成员和坐标的论证，使该不等式在每个假想最小反例中都导出矛盾。
