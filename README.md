@@ -22,7 +22,7 @@ Section 10 gives a lower bound on the cost independent of the marked member. Whe
 
 Section 11 gives two restrictions in the surplus-at-most-two branch. If covering the critical coordinates requires at least five generators, Theorem 11.2 gives cost at least seven for every selected pair and candidate, independently of candidate size. The proof counts distinct unions inside a maximal avoiding row. For each maximal external coordinate, Theorem 11.3 gives at least one more nonfull paired lower endpoint than full paired lower endpoints. At equality, all critical labels missed by the nonfull endpoints belong to one generator. Corollary 11.4 uses this to choose second marks with zero initial projection loss. Proposition 11.5 gives a sufficient count across several actual five-element candidates, including cases above the endpoint minimum. Whether every hypothetical smallest counterexample in this branch can be excluded remains open. [Section 11 in the paper](papers/prescribed_pair_frequencies.pdf#page=19)
 
-At four critical coordinates with generator-cover number four, the necessary small-cost conditions reduce the five-element search to at most four candidates for fixed protected mark and external pair, at most two for a fixed fifth coordinate. Corollary 11.6 uses Vaughan's bound on triples through a given point.
+Section 12 shows that when four critical coordinates require four generators, every five-element candidate costs at least nine. Under the hypotheses of Corollary 11.6 at most two candidates survive and each costs at least ten. The proof counts rows through all four selected labels that omit the fifth coordinate, and uses the frequencies of both exterior labels to restrict the supporting triples. Existence of a compatible pair of generators in every hypothetical smallest counterexample in this branch remains open. Independently, counting all exterior incidences shows that at least six exterior coordinates are necessary in the large-cover branch, or seven when the cover number equals the number of critical coordinates. With six exterior coordinates and a triangle of critical pair traces the cover number is at most seven. [Section 12 in the paper](papers/prescribed_pair_frequencies.pdf#page=23)
 
 Run the finite checks with Python 3.10 or later. They use only the standard library.
 
@@ -34,6 +34,7 @@ python checks/check_selection.py
 python checks/check_external.py
 python checks/check_transfer_cost.py
 python checks/check_cover_endpoints.py
+python checks/check_missing_images.py
 ```
 
 The first check enumerates 19, 45, 115 and 309 upper sets at `b = 2, 3, 4, 5`. It also tests a Fano-plane exterior, equality examples with hidden coordinates, and two examples where the strict frequency margin fails. The second check tests 80 sharp examples and 144 further sampled families, including 766 checks of the coordinate switch. The general statements are proved in the manuscript.
@@ -47,6 +48,8 @@ The fifth check verifies the 18-row realization directly. It tests the hitting-p
 The sixth check tests the member-independent inequality 17,602 times, checks the one-auxiliary-coordinate projection identity 14,352 times, and independently computes 720 matchings in the complete-graph examples. The latter examples have zero full-fiber surplus and fail the large generator-cover assumption.
 
 The seventh check tests the counting steps on all 2,271 nonempty full-ground union-closed families of nonempty sets on four labeled coordinates. It checks 30,096 endpoint inequalities and 40,248 bounds for lifting a projected pair, including 7,512 projected pairs without a direct lift. It compares the aggregate bound with independently computed costs on 15 additional families. Separate examples attain the two generator-cover counts and illustrate the failure of five-element member existence when the frequency ordering is dropped.
+
+The eighth check verifies 9,867 missing-image inequalities, including 1,064 strict improvements over the absolute-difference bound. It checks 45 models for the avoiding rows in the two-extra-coordinate case, 87 two-support models, and all 2,926 labeled exterior-pair tables of maximum degree two on five or six vertices. Five explicit families attain the exponential count of rows through the four selected labels that omit the fifth coordinate.
 
 ## Height five and attribution
 

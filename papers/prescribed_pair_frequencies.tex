@@ -50,8 +50,9 @@ and give examples where the optimum repeated-omission cost
 grows exponentially although the mixed cells match perfectly.
 For the 18-row balanced star table we compute the least possible
 maximum exterior frequency in a union-closed realization: it is 17.
-At least four external coordinates are necessary in the large
-generator-cover branch of a smallest counterexample.
+At least six external coordinates are necessary in the large
+generator-cover branch of a smallest counterexample, and at least
+seven when the cover number equals the number of critical coordinates.
 For an even family and two below-half external frequencies, the
 strict two-label test, whenever successful, determines its marked
 member uniquely and gives an injection of the whole avoiding cell.
@@ -59,6 +60,8 @@ For two selected maximal external coordinates, generator covers give
 an exponential lower bound on the matching and projection cost.
 Equality in a separate bound on the number of paired endpoints
 restricts their missing critical labels to a single generator.
+With four critical coordinates requiring four generators, missing
+images force every five-element candidate to cost at least nine.
 \end{abstract}
 
 \section{Two specified coordinates}
@@ -1667,6 +1670,317 @@ Here \(f(i)=2^{k-1}(q+1)\) for \(i\in K\) while
 do not force a five-element member. The example does not satisfy
 the frequency ordering of Theorem~\ref{th:externalpair}.
 
+\section{A missing-image obstruction and exterior incidence bounds}
+We retain the hypotheses of Section 11 for the five-element test.
+The final subsection needs no bound on the surplus or on height.
+
+\subsection{Counting losses and missing images separately}
+Fix \(a,j,W=\{x,y\}\) as in Section 10. For an actual candidate
+\(Q\supseteq T=\{a,j,x,y\}\), let \(\mathcal H_0\) consist of the
+rows avoiding \(T\), together with the formal bottom. Put
+\[
+ \mathcal I=\{R\cup Q:R\in\mathcal H_0\},\qquad
+ e=|\mathcal H_0|-|\mathcal I|,\qquad
+ g=|\{R\in\F:T\subseteq R\}|-|\mathcal I|.
+\]
+Here \(g\) includes rows containing \(T\) but omitting part of \(Q\).
+
+\begin{lemma}\label{lem:missingimages}
+For tied marks, when every \(a\)-row meets \(W\),
+\[
+ \eta+B_W(Q)\ \ge\ 1+m-f(x)-f(y)+d_0+e+g.
+\]
+\end{lemma}
+\begin{proof}
+Using the notation of Theorem~\ref{th:fixedbarrier}, we have
+\(h_0+1-n=e-g\). Each of the \(s\) mixed rows missing both
+external labels needs one of the \(v\) universal partners, so
+\(\eta\ge s-v\). Counting omissions on \(\mathcal H_0\) gives
+\(B_W(Q)\ge2e\): every identification under union with \(Q\)
+is counted for both \(x\) and \(y\). The cell identity in the proof
+of Theorem~\ref{th:fixedbarrier} is
+\(s-v+h_0+1-n=1+m-f(x)-f(y)+d_0\). Substitution proves the claim.
+\end{proof}
+
+\begin{theorem}\label{th:fifthbarrier}
+If the fifth coordinate \(p\) is external and \(Q=T\cup\{p\}\)
+is a member, then \(g\ge2^{\gamma-3}\). If neither \(x\) nor \(y\)
+forces \(a\), every such candidate satisfies
+\[
+ \eta+B_W(Q)\ \ge\ 1+\delta_x+\delta_y+2^{\gamma-2}+e.
+\]
+In particular every five-element candidate at \(k=\gamma=4\)
+costs at least seven.
+\end{theorem}
+\begin{proof}
+The largest \(p\)-avoider \(T_p\) contains \(K\), by frequency,
+and contains \(x,y\), by their maximality among external coordinates.
+Choose a generator in \(T_p\) supplying \(a\). It supplies one of
+\(x,y\) because \(a\) is protected. A generator for the other label
+and a generator for \(j\), both in \(T_p\), complete a seed containing
+\(T\) using at most three generators. Lemma~\ref{lem:seedcube} with
+target \(K\) now supplies at least \(2^{\gamma-3}\) distinct rows
+containing \(T\) and omitting \(p\). None lies in \(\mathcal I\).
+If neither external forces \(a\), the independent seed in \(T_a\)
+from Theorem~\ref{th:covercost} gives \(d_0\ge2^{\gamma-3}\).
+Apply Lemma~\ref{lem:missingimages}. If a label forces \(a\), its
+deficit is already at least \(2^{\gamma-1}\) by Theorem~\ref{th:covercost}.
+At \(k=\gamma=4\) the fifth label must be external by the five-point
+generator argument preceding Corollary~\ref{cor:fourcandidates}.
+\end{proof}
+
+This bound uses generator covers and the mixed-cell counts independently
+of \eqref{eq:ungraded}. Thus establishing existence of a five-element
+row would still leave a structural contradiction to be proved.
+
+\subsection{Which generators can support a candidate?}
+Assume \(k=\gamma=4\), neither selected label forces \(a\), and
+\(d_0\le3\), as in Corollary~\ref{cor:fourcandidates}. Each generator
+has at most one critical label. Write \(\mathcal H=\{R\in\F:a\notin R\}\).
+Each critical \(i\ne a\) has a supplier in \(\mathcal H\) avoiding any
+prescribed external \(v\): take a generator for \(i\) in \(T_v\).
+
+\begin{theorem}\label{th:oppositeseeds}
+For any two generators \(G_x,G_y\) in \(\mathcal H\) supplying
+\(x,y\), respectively, their union contains at least three external
+coordinates outside \(W\). Consequently every five-element candidate
+is supported by a triple on the same side of \(W\), and there are
+at most two candidates for fixed \(a,W\).
+\end{theorem}
+\begin{proof}
+By the disjoint-support argument in Section 11, the seed
+\(S=G_x\cup G_y\) has two distinct critical labels \(b,c\), and
+the two generators each supply just one member of \(W\). Let \(d\)
+be the remaining critical label other than \(a\), and
+\(P=(S\cap V)\setm W\). The traces outside \(S\) of
+\(\mathcal H\cup\{\varnothing\}\) are exactly the traces of the
+members of \(\mathcal H\) above \(S\), by union with \(S\).
+There are at most \(d_0\le3\) of them. They include bottom and top,
+so they form a chain. The smallest trace containing \(d\) is
+exactly \(\{d\}\): for every other coordinate outside \(S\) in
+that trace (necessarily external), an \(a\)-free supplier of \(d\)
+avoids it. Hence \(S\cup\{d\}\) is a member. If the top has other
+coordinates, the trace chain is exactly
+\(\varnothing,\{d\},\{d\}\cup Z\) for a nonempty exterior block \(Z\).
+In this case these three rows above \(S\) exhaust all \(d_0\) rows.
+Every \(a\)-free generator for \(d\) then avoids \(W\). Otherwise
+joining it to the opposite seed generator gives a row containing
+both external labels but missing \(b\) or \(c\), outside this list.
+Every \(a\)-free generator meeting \(Z\) contains \(d\) and all of \(Z\).
+
+Suppose \(|P|\le2\). Count the rows avoiding \(W\), which all avoid \(a\).
+Those avoiding \(Z\) (take \(Z=\varnothing\) if absent) can only be
+generated by triples \(\{i\}\cup P\) with \(i\in\{b,c,d\}\) and
+\(|P|=2\), because every generator has size at least three.
+There are at most two such triples by Vaughan's theorem, hence at most
+three nonempty unions. If \(Z\ne\varnothing\), a generator supplying
+\(d\) below \(S\cup\{d\}\) must be one of these triples, since it
+avoids \(W\). Among \(W\)-avoiders meeting \(Z\), the trace therefore
+contains \(d\) and at most one further critical label. Without that
+further label there are at most four choices on \(P\). With it the
+corresponding triple forces all of \(P\), giving at most one choice.
+There are thus at most eight \(W\)-avoiders in this case.
+
+In fact \(q\ge5\): every row contains at least two external coordinates,
+while each of their frequencies is below \(t\). Among the rows containing
+both \(x,y\) are at least \(q-1\) compulsory full rows (all except
+\(T_x,T_y\)) and the disjoint \(d_0\) rows missing \(a\).
+The number avoiding \(W\) exceeds the number containing both labels by
+\(\delta_x+\delta_y\ge2\). This exceeds three in the case \(Z=\varnothing\);
+when \(Z\ne\varnothing\) it is at least \(q-1+3+2\ge9\).
+Both cases contradict the upper counts. In particular every \(a\)-free
+row containing both \(x,y\) has size at least seven, whether or not
+there is a five-element candidate: take both suppliers inside that row.
+
+Each candidate needs the supporting triple \(\{j,p,w\}\) of
+Corollary~\ref{cor:fourcandidates}. Two supporting triples on opposite
+sides would give \(|P|\le2\). On one side at most two triples pass
+through its external label, and the triple recovers the candidate.
+\end{proof}
+
+There is also an exact local test for zero candidates. List the
+\(a\)-free triples \(\{j,p,w\}\) with \(j\in K\), \(p\in V\setm W\)
+and \(w\in W\). A triple produces a candidate precisely when there
+is a generator inside \(\{a,x,y,p\}\) containing \(a\) and the other
+member of \(W\). Such a pair of generators gives the required union.
+Conversely a two-generator representation of a candidate supplies
+such a pair. More explicitly, for a fixed listed triple with the
+opposite label \(w'\), the allowed companion sets are
+\(\{a,w',w\},\{a,w',p\},\{a,w',w,p\}\); the test requires their
+membership and irreducibility for at least one choice. The zero case
+means that this list has no compatible pair. Existence of such a pair
+throughout the branch remains open. For every pair of opposite seed
+generators, even in the zero case, the preceding trace argument also
+gives \(q+d_0+\delta_x+\delta_y\le d_0\,2^{|P|+2}\): the left side
+is a lower bound for the number of \(W\)-avoiders including bottom,
+and their traces inside \(S\) can use only \(P,b,c\).
+
+\begin{theorem}\label{th:ten}
+At \(k=\gamma=4\), every five-element candidate has cost at least
+nine. Under the hypotheses of Corollary~\ref{cor:fourcandidates}
+its cost is at least ten. If its supporting triple is \(\{j,p,x\}\)
+and \(I_x=\{j\}\), its cost is at least fourteen, with the symmetric
+statement on interchanging \(x,y\).
+\end{theorem}
+\begin{proof}
+There are at least six \(11\)-rows missing part of \(Q\).
+Indeed, inside \(T_p\) each critical label has a supplier with
+singleton critical trace. For each of the three proper critical
+traces containing \(a,j\), unite the corresponding suppliers. In
+addition the three distinct full rows \(T_p,T_x,T_y\) each miss a
+member of \(Q\). Write \(u_z\) for the number of \(00\)-rows
+containing \(z\). The augmented \(00\)-cell avoiding \(z\) has
+\(N_{00}+1-u_z\) members and its images under union with \(Q\)
+occupy at most \(N_{11}-6\) places. Since \(N_{11}=N_{00}\),
+the loss for \(z\) is at least \(7-u_z\). The other label contributes
+at least \(e\). Adding \(\eta\ge1+\delta_x+\delta_y+d_0+g-e\)
+from Lemma~\ref{lem:missingimages}'s proof gives
+\[
+ \eta+B_W(Q)\ge 1+\delta_x+\delta_y+d_0+g+7-u_z .
+\]
+
+Under the corollary's hypotheses name the side of the supporting
+triple \(x\). If \(I_x=\{j\}\), all \(00\)-rows avoid \(x\), so
+\(u_x=0\), giving at least fourteen since \(d_0,g\ge2\).
+Otherwise \(I_x=\{j,j'\}\) and \(I_y=\{c\}\). Unions of seed
+generators give three distinct \(a\)-free double-containing rows,
+of critical traces \(\{j,c\},\{j',c\},\{j,j',c\}\); these exhaust
+\(d_0=3\). Only one can be in \(00\).
+For \(00\)-rows containing \(y\) and missing \(x\), union with
+\(\{j,p,x\}\) has just two possible images, the rows of this list
+containing \(j\). Each has at most two preimages, as only the
+\(p\)-bit can vary. Thus \(u_y\le1+4=5\). Substitution gives at
+least \(1+2+3+2+7-5=10\).
+
+Outside the corollary, if neither label forces \(a\) then \(d_0\ge4\);
+Lemma~\ref{lem:missingimages} and \(g\ge2\) give at least nine.
+If a label forces \(a\), its deficit alone is at least eight.
+\end{proof}
+
+\subsection{An independent exclusion with few exterior coordinates}
+\begin{theorem}\label{th:fewexteriors}
+In a smallest counterexample with \(k\ge4,\ \gamma\ge k-1\), one has
+\(q=|V|\ge6\). If \(\gamma=k\), one has \(q\ge7\).
+These conclusions hold at arbitrary height and for every surplus.
+\end{theorem}
+\begin{proof}
+Write \(v(R)=|R\cap V|\), \(N_s=|\{R:v(R)=s\}|\) and
+\(\Delta=\sum_{z\in V}\delta_z\ge q\); then
+\(\sum_R v(R)=qt-\Delta\). Every row meets \(V\).
+Order the \(q\) external coordinates by increasing frequency. The
+full rows \(T_z\) for the successive coordinates contain all later
+ones, by separation. With \(U\) this gives \(q+1\) distinct full
+rows with exterior sizes bounded below by \(0,1,\dots,q\),
+respectively, after reordering. This is the staircase count of
+\cite[Lemma 2.4]{tian}.
+
+When \(\gamma=k\), no generator has two critical labels. Every row
+has at least two exterior coordinates, and those with exterior pair
+\(E\) are unions of triples \(\{i\}\cup E\). If there are \(h_E\)
+such triples then \(h_E\le2\) and \(\sum_E h_E\le q\): each triple
+uses two external incidences and Vaughan allows at most two per
+coordinate. Thus
+\(N_2=\sum_E(2^{h_E}-1)\le\lfloor3q/2\rfloor\).
+For \(q=5,6\), counting relative to three exteriors per row gives
+\[
+ (6-q)t+\Delta+\sum_R(v(R)-3)_+=N_2 .
+\]
+For \(q=6\) the left side is at least \(6+(1+2+3)=12>9\)
+by the full staircase. For \(q=5\) it is at least \(5+1+2=8>7\).
+For \(q\le4\) the mean exterior size is below two.
+
+Otherwise the generator traces of size two give a nonempty graph of
+pairwise intersecting edges. A row with one exterior coordinate is
+a union of triples consisting of that coordinate and a critical edge.
+In a star there are at most two such triples, by their common vertex,
+so \(N_1\le3\). In a triangle there are at most three such triples
+by counting at the three vertices; at most two can use one external
+label, giving \(N_1\le4\). For \(q=4\), counting relative to two
+exteriors per row requires \(N_1=\Delta+\sum_R(v(R)-2)_+>4\).
+Theorem~\ref{th:fourexternal} already rules out \(q<4\).
+
+Now take \(q=5\). If \(c\) is a common vertex, use a baseline of two
+exteriors for rows containing \(c\), and three for those missing \(c\).
+Its total is \(5t\). Below baseline there are just the \(N_1\) one-exterior
+rows (each contains \(c\)) and the two-exterior rows omitting \(c\).
+The latter are generated by singleton-critical triples as in the
+preceding count, so there are at most seven. Total shortfall is at
+most \(3+7=10\). Total shortfall must equal \(\Delta\) plus total
+excess, at least \(5+(1+2+3)=11\) by the full staircase.
+
+In the triangle case, for an exterior pair \(E\) let \(h_E\) count
+singleton-critical triples with this pair, again with \(h_E\le2\)
+and \(\sum_E h_E\le5\). A row with exterior \(E\) has critical
+trace equal to a union of triangle edges and a subset of these
+\(h_E\) critical labels. There are five possibilities for the edge
+union including the empty one. The empty critical trace is impossible
+in a two-exterior row. Hence
+\[
+ N_2\le\sum_{|E|=2}(5\cdot2^{h_E}-1)\le 40+5\cdot7=75 .
+\]
+Counting relative to three exteriors gives
+\(t+\Delta+\sum_R(v(R)-3)_+=2N_1+N_2\), so \(t\le78\).
+Every critical coordinate outside the triangle has a singleton
+generator trace. For fixed \(i\) outside it, arbitrary choices of the
+other outside labels and any of the five triangle edge unions give
+at least \(5\cdot2^{k-4}\) distinct rows through \(i\). If \(k\ge8\),
+this gives \(t\ge80\). Otherwise \(k+q\le12\), excluded by the
+twelve-element theorem of Vučković and Živković \cite{twelve}
+after adjoining the empty set.
+\end{proof}
+
+\begin{corollary}\label{cor:threeleaves}
+Suppose there are exactly three maximal exterior coordinates.
+For each such \(z\), let \(V_z\) be the external coordinates having
+\(z\) as their only maximal successor, including \(z\) itself.
+Then \(|V_z|\ge2\) for every \(z\), and \(|V_z|\ge3\) for every
+\(z\) when \(\gamma=k\). In the latter case \(q\ge9\).
+\end{corollary}
+\begin{proof}
+Let \(x,y\) be the other two maxima. Every row meets a maximal
+coordinate. Those avoiding \(x,y\) can only use externals in \(V_z\)
+and all contain \(z\). There are at least
+\(q-1+\delta_x+\delta_y\ge q+1\) of them, by the compulsory full
+rows through \(x,y\) and the two-column identity.
+If \(V_z=\{z\}\), their generators would all be triples through
+\(z\), since a generator contains at most two criticals. At most
+two such triples give at most three nonempty unions.
+When \(\gamma=k\) and \(|V_z|=2\), a generator in such a row has
+to be a triple containing both exterior labels, with the same bound.
+The three private sets \(V_z\) are disjoint.
+\end{proof}
+
+\begin{corollary}\label{cor:sixtriangle}
+If \(q=6\) and the critical pair traces on generators form a triangle,
+then \(\gamma\le7\).
+\end{corollary}
+\begin{proof}
+Suppose \(\gamma\ge8\), so \(k=\gamma+1\ge9\). The equality
+\(\gamma=k-1\) follows by using one critical edge in a cover.
+Some generator uses at least three external coordinates. Otherwise,
+each critical label outside the triangle would have only triple
+suppliers with two exteriors. It needs at least two such triples,
+since it cannot force either exterior of a unique supplier. Distinct
+outside labels have distinct suppliers, whereas at most six
+singleton-critical triples are available by exterior incidence.
+
+For \(s=4,5,6\), extend the generator using at least three exteriors
+with suppliers until its union has at least \(s\) exteriors. The
+resulting seed uses at most \(s-2\) generators. Completing to \(K\)
+in \(U\) gives at least \(2^{\gamma-s+2}\) rows with at least
+\(s\) exteriors by Lemma~\ref{lem:seedcube}. Consequently
+\(\sum_R(v(R)-3)_+\ge64+32+16=112\).
+But the triangle count gives \(N_1\le4\) and
+\(N_2\le4\binom62+5\lfloor3\cdot6/2\rfloor=105\).
+The same incidence identity gives
+\(\sum_R(v(R)-3)_+=2N_1+N_2-\Delta\le107\), a contradiction.
+\end{proof}
+
+Thus the large-cover branch with \(q\le5\), and its \(\gamma=k\)
+subbranch with \(q=6\), are excluded independently of the existence
+or the cost of a marked member. For larger exterior grounds the
+frequency count above does not give an unrestricted contradiction.
+
 \section{Relation to earlier work}
 The two-element injection and identity \eqref{eq:cells} are elementary.
 Tian uses the four cells for a critical pair and develops matching
@@ -1715,5 +2029,9 @@ height four and structural reductions at height five}, v1 manuscript,
 \bibitem{vaughan} T. P. Vaughan, \emph{Three-sets in a union-closed family},
 J. Combin. Math. Combin. Comput. 49 (2004), 73--84.
 \href{https://combinatorialpress.com/jcmcc-articles/volume-049/three-sets-in-a-union-closed-family/}{Journal record}.
+\bibitem{twelve} B. Vu\v{c}kovi\'c and M. \v{Z}ivkovi\'c,
+\emph{The 12-element case of Frankl's conjecture},
+IPSI BgD Transactions on Internet Research 13 (2017).
+\href{https://ipsitransactions.org/journals/papers/tir/2017jan/fullPaper.pdf\#page=67}{Journal article}.
 \end{thebibliography}
 \end{document}
