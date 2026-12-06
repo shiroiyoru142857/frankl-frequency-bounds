@@ -55,6 +55,10 @@ generator-cover branch of a smallest counterexample.
 For an even family and two below-half external frequencies, the
 strict two-label test, whenever successful, determines its marked
 member uniquely and gives an injection of the whole avoiding cell.
+For two selected maximal external coordinates, generator covers give
+an exponential lower bound on the matching and projection cost.
+Equality in a separate bound on the number of paired endpoints
+restricts their missing critical labels to a single generator.
 \end{abstract}
 
 \section{Two specified coordinates}
@@ -1369,6 +1373,300 @@ single vertices and must cover every edge. Thus a thin full fiber
 and tied maximum marks alone give no constant upper bound on \(\eta\);
 the examples do not satisfy the large generator-cover hypothesis.
 
+\section{Generator covers and the five-element test}
+Continue in the branch of Theorem~\ref{th:externalpair} with
+\(r\le2,\ k\ge4,\ \gamma\ge k-1\). Fix its maximal pair \(W=\{x,y\}\)
+and a critical \(a\) whose rows meet \(W\). Any other critical \(j\)
+can be the second mark. We first bound the cost from below using
+generators, independently of the size of a candidate.
+
+\begin{lemma}\label{lem:seedcube}
+Let \(P\) be a row inside a row \(T'\), and let \(D\subseteq T'\).
+Choose an inclusion-minimal list of generators inside \(T'\) which,
+together with \(P\), covers \(D\). If its length is \(d\), adjoining
+subcollections to \(P\) produces \(2^d\) distinct rows between
+\(P\) and \(T'\). Only the full subcollection covers \(D\).
+\end{lemma}
+\begin{proof}
+Each selected generator has a private coordinate of \(D\setm P\)
+absent from all other selected generators. These coordinates recover
+the subcollection from its union with \(P\). A cover exists because
+\(T'\) is a union of its generators. This includes \(d=0\).
+\end{proof}
+
+\begin{theorem}\label{th:covercost}
+Put \(A=h_0+1-n\) in the notation of Theorem~\ref{th:fixedbarrier}.
+If neither external label forces \(a\), then
+\[
+ \eta+B_W(Q)\ \ge\ 1+\delta_x+\delta_y+2^{\gamma-3}+|A|
+\]
+for every candidate. If \(z\in W\) forces \(a\), then
+\(\delta_z\ge2^{\gamma-1}\). In particular, whenever \(\gamma\ge5\)
+every candidate costs at least seven, for every choice supplied by
+Theorem~\ref{th:externalpair}.
+\end{theorem}
+\begin{proof}
+Every other critical label occurs in \(T_a\), the largest \(a\)-avoider:
+distinct critical columns of equal size cannot contain one another.
+If neither label forces \(a\), choose generators inside \(T_a\)
+supplying \(x,y\), respectively. Their union \(P\) uses at most two
+generators. Apply Lemma~\ref{lem:seedcube} inside \(T_a\) to
+\(D=K\setm\{a\}\). The seed generators, the \(d\) chosen generators
+and one supplier of \(a\) cover \(K\). Thus \(d\ge\gamma-3\).
+All \(2^d\) rows contribute to \(d_0\), the number containing both
+external labels and avoiding \(a\). Theorem~\ref{th:fixedbarrier}
+gives the first inequality.
+
+If \(z\) forces \(a\), every critical label occurs in \(T_z\) since
+its frequency exceeds \(f(z)\). Start with one generator in \(T_z\)
+supplying \(a\), and take \(D=K\). Here \(d\ge\gamma-1\), and all
+the resulting rows contain \(a\) and omit \(z\). There are precisely
+\(f(a)-f(z)=\delta_z\) such rows. The last assertion follows from
+Theorem~\ref{th:fixedbarrier} and \(\delta_x,\delta_y\ge1\).
+\end{proof}
+
+Thus a cost-six proof based on this choice would first have to
+exclude \(\gamma\ge5\) by another argument. This includes every
+\(k\ge6\), and also \(k=5,\gamma=5\). At \(\gamma=4\) a successful
+choice requires that neither label force \(a\), and that
+\(\delta_x+\delta_y+|A|\le3\). Moreover, no generator avoiding \(a\)
+can supply both labels: a one-generator seed would give at least
+\(2^{\gamma-2}=4\) rows in \(d_0\). For every pair of separate seed
+generators the remaining labels of \(K\setm\{a\}\) must be covered by
+at most one further generator inside \(T_a\), since \(d_0\le3\).
+
+There is a further restriction at \(k=\gamma=4\). Here each
+generator contains at most one critical label. Let \(I_z\) be the
+union of the critical traces of the \(a\)-avoiding generators
+supplying \(z\), for \(z=x,y\). Each such generator must supply a
+critical label, and \(I_x,I_y\) are nonempty and disjoint. Indeed,
+a pair of seed generators with at most one critical label in their
+union would leave two of the three labels of \(K\setm\{a\}\) to
+be supplied, requiring two further generators. Since only three
+labels are available, one of \(I_x,I_y\) is a singleton \(\{j_*\}\).
+Every row containing that external label and avoiding \(a\) then
+contains \(j_*\). Taking \(j_*\) as the second mark eliminates
+that external label from the entire \(00\)-cell. If the other
+support has size two, its two different seed traces with \(j_*\)
+and their union already give three rows in \(d_0\). Consequently
+success requires \(d_0=3,\ \delta_x=\delta_y=1,\ A=0\) for the
+original successful marking. The availability of a five-element
+member after switching to \(j_*\) still needs to be checked.
+
+\subsection{Equality in the lower endpoint count}
+For a maximal external \(z\) let \(\JJ_z\) consist of actual rows \(R\)
+omitting \(z\) for which \(R\cup\{z\}\) is a member. Let \(b_z,l_z\)
+count these endpoints inside and outside the full critical fiber,
+respectively. If \(R\in\JJ_z\) and \(R\subseteq S\subseteq T_z\)
+for an actual row \(S\), then \(S\in\JJ_z\) by union closure.
+
+\begin{theorem}\label{th:boundarymatches}
+Every maximal external \(z\) satisfies \(l_z\ge b_z+1\).
+At equality the set
+\[
+ L_z=\bigcup_{R\in\JJ_z,\ K\nsubseteq R}(K\setm R)
+\]
+is contained in the critical trace of a single generator in \(T_z\);
+in particular \(|L_z|\le2\). More generally, each nonfull endpoint
+missing \(h\) critical labels forces
+\(l_z\ge2^{\max(1,h-1)}-1\).
+\end{theorem}
+\begin{proof}
+Write \(b=b_z,\ l=l_z\). Among the full paired endpoints the only
+compulsory row is \(T_z\), so \(1\le b\le3\). Set
+\(\delta_i=t-f(i)\) for every surviving coordinate \(i\).
+We claim at least \(b-\delta_i\) full paired endpoints contain \(i\).
+For a critical coordinate all \(b\) contain it. For an external
+coordinate with \(1\le\delta_i\le3\), Proposition~\ref{pr:externalmatches}
+prevents \(i\) from forcing \(z\), since \(f(z)\le t-1\).
+Hence \(T_z\) contains \(i\). This suffices except when \(b=3\)
+and \(\delta_i=1\). In that case both surplus rows are paired lower
+endpoints omitting \(z\). The label \(i\) is maximal among external
+labels by the same proposition. If both surplus endpoints omitted
+\(i\), their two distinct upper partners would be full rows containing
+\(z\) and omitting \(i\). Neither could be a surplus row, while the
+only compulsory full row omitting \(i\) is \(T_i\). This proves the
+claim. For \(\delta_i>3\) the claimed lower bound is automatic.
+
+After deleting \(z\), a coordinate loses one occurrence per paired
+lower endpoint containing it. The projected maximum frequency is
+therefore at most \(t-b\) among \(2t-b-l\) rows. Coordinate
+minimality requires a strict majority, giving \(l\ge b+1\).
+At equality a majority witness \(i\) has projected frequency exactly
+\(t-b\). All its losses were already required in the full endpoints;
+every nonfull endpoint omits \(i\). Also \(\delta_i\le b\le3\), so
+\(i\in T_z\) by the argument above. Take a generator \(G\subseteq T_z\)
+containing \(i\). For every nonfull \(R\in\JJ_z\), the row \(R\cup G\)
+is paired and contains \(i\), hence is full. This gives
+\(L_z\subseteq G\cap K\), of size at most two by the cover assumption.
+
+Finally take \(P=R,T'=T_z,D=K\) in Lemma~\ref{lem:seedcube}. The
+\(d\) generators cover all \(h\) missing critical labels and may be
+supplemented by at most \(k-h\) generators to cover \(K\).
+Thus \(d\ge\gamma-k+h\ge h-1\) and \(d\ge1\).
+All proper subcollections give distinct nonfull paired endpoints.
+\end{proof}
+
+\begin{corollary}\label{cor:cleanmarks}
+If \(l_z=b_z+1\) for both \(z=x,y\), at least \(k-3\) of the
+\(k-1\) second marks have no pair \(R,R\cup\{z\}\) in the \(00\)
+cell for either \(z\). For each such mark the four-coordinate
+projection loss \(\beta\) of Section 10 is zero.
+\end{corollary}
+\begin{proof}
+A \(00\) lower endpoint would miss \(a,j\), putting both in \(L_z\).
+For each \(z\) this rules out at most one \(j\). In the projection
+defining \(\mathcal D_z\), \(a,j,z\) are already absent; the only
+possible identification is a unit pair in the other external label.
+The formal bottom cannot form such a pair since there is no singleton.
+\end{proof}
+
+\subsection{Lifting the fifth coordinate}
+For a mark supplied by Corollary~\ref{cor:cleanmarks}, let
+\(T=\{a,j,x,y\}\) and suppose \(Q=T\cup\{p\}\) is an actual
+five-element member. Suppose also that for each \(w\in W\) some
+\(00\)-row contains \(p\) and omits \(w\). Then
+\begin{equation}\label{eq:liftfive}
+ B_W(Q)=\sum_{\substack{R\in 00,\ p\notin R\\ R\cup\{p\}\in\F}}
+                      |W\setm R|.
+\end{equation}
+Indeed, for \(z\in W\) each projected \(p\)-pair in \(\mathcal D_z\)
+has unique preimages in the augmented \(z\)-avoiding cell, since
+\(\beta=0\). They can differ only in \(p\) and the other label \(w\).
+If they differ in \(w\), unite both with the stipulated \(00\)-row
+containing \(p\) and omitting \(w\). The two resulting \(00\)-rows
+differ just in \(w\), which the mark choice excludes. Thus the
+preimages differ only in \(p\); the bottom cannot participate because
+there is no singleton. Conversely each actual pair on the right
+contributes once per omitted \(z\), with distinct images for fixed
+\(z\). The projection identity of Section 10 proves \eqref{eq:liftfive}.
+
+For an explicit sufficient test, take \(p\) maximal external with
+\(l_p=b_p+1\). Let \(N\) be the common mixed-cell size and \(P_a,P_j\)
+the counts containing both \(x,y\) in the two mixed cells. If
+\[
+ \max(0,N-P_a-P_j)
+   +2l_p\,1_{\{\{a,j\}\subseteq L_p\}}\ \le\ 6 ,
+\]
+this configuration is excluded. Indeed all the lower endpoints in
+\eqref{eq:liftfive} are nonfull and omit \(a,j\), so the second term
+bounds \(B_W(Q)\). Each mixed row containing both labels can be
+matched to any opposite row. Match these rows first to opposite rows
+missing a label, then pair any surplus universal partners. This leaves
+at most \(\max(0,N-P_a-P_j)\) unmatched on each side.
+But \eqref{eq:ungraded} requires cost at least
+\(5+\delta_x+\delta_y\ge7\). In particular, if \(p\) is fixed,
+both external endpoint counts are tight as in
+Corollary~\ref{cor:cleanmarks} and \(l_p=b_p+1\), at most three second
+marks are lost by requiring \(\{a,j\}\nsubseteq L_z\) for each
+\(z=x,y,p\). Thus among four distinct marks admitting actual
+\(T\cup\{p\}\) with the stipulated \(00\) witnesses and
+\(N-P_a-P_j\le6\), at least one gives a contradiction.
+
+\begin{proposition}\label{pr:markaverage}
+Fix distinct maximal external \(x,y,p\), a protected \(a\), and a
+nonempty set \(J\subseteq K\setm\{a\}\). For each \(j\in J\) assume
+\(Q_j=\{a,j,x,y,p\}\) is a member. For each \(w=x,y\) assume a
+member \(C_{j,w}\) avoiding \(a,j,w\) contains \(p\), with
+\(|C_{j,w}\setm Q_j|\le c\). For \(z=x,y,p\), put
+\[
+ m_z(a)=|\{R\in\JJ_z:a\notin R\}|,\qquad
+ h_z=\min\{|J|,\lfloor\log_2(l_z+1)\rfloor\}.
+\]
+Write \(H_j=\max(0,N-P_a-P_j)\) with the mixed counts taken at
+\((a,j)\). If
+\[
+ \sum_{j\in J}H_j+(1+2^c)\bigl(m_x(a)h_x+m_y(a)h_y\bigr)
+                   +2m_p(a)h_p < 7|J|,
+\]
+then some \(j\in J\) gives cost at most six. Hence this configuration
+is excluded. The endpoint counts may exceed \(b_z+1\).
+\end{proposition}
+\begin{proof}
+Write \(e_z(j)=|\{R\in\JJ_z:a,j\notin R\}|\).
+First, \(\beta\le e_x(j)+e_y(j)\), since deleting \(T\) from
+rows omitting \(a,j,z\) can only collapse a unit pair in
+\(w\in W\setm\{z\}\). Fix \(j,z\) and consider a projected
+\(p\)-pair with lower trace \(E\in\mathcal D_z\), \(p\notin E\).
+If its two traces have preimages agreeing on \(w\), these give an
+actual \(p\)-pair in \(00\). Distinct lower traces give distinct
+pairs. Bottom cannot be paired with a singleton.
+
+Otherwise choose preimages, which necessarily disagree on \(w\).
+Uniting each with \(C_{j,w}\) gives an actual \(w\)-pair in \(00\)
+with trace \(E\cup(C_{j,w}\setm Q_j)\) outside \(Q_j\).
+Given this pair, \(E\) is determined outside \(C_{j,w}\setm Q_j\),
+so at most \(2^c\) different lower traces can yield it. Therefore
+\(d_z(p)\le e_p(j)+2^c e_w(j)\). Adding both bounds and \(\beta\)
+gives \(B_W(Q_j)\le 2e_p(j)+(1+2^c)(e_x(j)+e_y(j))\).
+
+For each endpoint omitting \(a\), Theorem~\ref{th:boundarymatches}
+allows at most \(\lfloor\log_2(l_z+1)\rfloor\) other missing critical
+coordinates. Counting the incident pairs \((R,j)\) gives
+\(\sum_{j\in J}e_z(j)\le m_z(a)h_z\). Finally \(\eta_j\le H_j\)
+by the mixed matching above. The proposed upper bound is strictly
+below \(7|J|\), so some integer cost is at most six.
+\end{proof}
+
+The candidates themselves can be listed from individual generators
+and pairs of generators. Indeed any five-element row has an
+irredundant generator cover. Each generator has a private coordinate
+in that cover and has size at least three. If there are \(d\)
+generators, each has size at most \(5-(d-1)\), so \(d\le3\).
+At \(d=3\) all three are distinct triples. Morris's five-point
+theorem \cite[Theorem 1(a)]{morris}, applied after adjoining the empty
+set, would give frequency at least \(t+1\) in the original family.
+This leaves \(d\le2\). A fifth coordinate in \(K\) further rules out
+a one-generator cover since \(Q\) would contain three critical labels.
+In fact \(\gamma=k\) rules out a critical fifth coordinate altogether,
+since two generators then cover at most two critical labels.
+At \(\gamma=4\), a cost-six candidate with \(p\in K\) either has two
+generators with traces \(\{a,j\}\) and \(\{a,p\}\), or contains a
+triple \(\{j,p,w\}\) with \(w\in W\). To see this, if both generators
+contain \(a\) their traces are forced. Any generator inside \(Q\)
+avoiding \(a\) cannot contain both external labels by
+Theorem~\ref{th:covercost} and its one-seed bound. Its size is at
+least three, giving precisely the indicated triple.
+
+\begin{corollary}\label{cor:fourcandidates}
+Suppose \(k=\gamma=4\), neither \(x\) nor \(y\) forces \(a\), and
+\(d_0\le3\). For fixed \(a,x,y\) there are at most four choices of
+\((j,p)\) giving an actual five-element \(Q=\{a,j,x,y,p\}\).
+At any fixed \(p\) there are at most two. These hypotheses on \(a,x,y\)
+are necessary for a cost-six choice in this branch.
+\end{corollary}
+\begin{proof}
+The fifth label is external. Each of two generators covering \(Q\)
+must supply a different mark, so the one supplying \(j\) avoids \(a\).
+An \(a\)-avoiding generator containing both \(x,y\) would give
+\(d_0\ge4\) by the one-seed bound. The generator supplying \(j\)
+has size at least three, hence equals \(\{j,p,w\}\) for some \(w\in W\).
+Choose one such triple per candidate. It recovers \(j\) as its unique
+critical coordinate and \(p\) as its unique coordinate outside
+\(K\cup W\). Vaughan's theorem \cite{vaughan}, applied after adjoining
+bottom, allows at most two distinct triples through any single
+coordinate in a counterexample. Counting through \(x,y\) gives four;
+counting through \(p\) gives two.
+\end{proof}
+
+These tests do not provide a five-element row for an arbitrary choice
+of marks; neither the existence of an eligible row nor simultaneous
+control of its two losses has been established throughout \(r\le2\).
+
+To isolate the role of the frequency assumption in the existence
+question, take disjoint sets \(K,V\) of sizes \(k\ge4,\ q\ge6\).
+Use the rows \(S\cup E\) with \(\varnothing\ne S\subseteq K\) and
+\(E=V\) or \(E=V\setm\{v\}\) for some \(v\in V\).
+This is separating and union-closed. Its generators are exactly
+\(\{i\}\cup(V\setm\{v\})\), so the cover number for the designated
+\(K\) is \(k\). Its full fiber has surplus zero, every pair in \(V\)
+hits every row, and each \(v\) has one full and \(2^k-2\) nonfull
+paired lower endpoints. Yet every row has size at least \(q\).
+Here \(f(i)=2^{k-1}(q+1)\) for \(i\in K\) while
+\(f(v)=q(2^k-1)>f(i)\). Thus the cover and endpoint conditions alone
+do not force a five-element member. The example does not satisfy
+the frequency ordering of Theorem~\ref{th:externalpair}.
+
 \section{Relation to earlier work}
 The two-element injection and identity \eqref{eq:cells} are elementary.
 Tian uses the four cells for a critical pair and develops matching
@@ -1403,6 +1701,9 @@ families of sets}, \href{https://arxiv.org/abs/2509.12537}{arXiv:2509.12537} (20
 for large semimodular and planar semimodular lattices}, Acta Univ.
 Palack. Olomuc. Fac. Rerum Natur. Math. 47 (2008).
 \href{https://dml.cz/handle/10338.dmlcz/133405}{Archival record}.
+\bibitem{morris} R. Morris, \emph{FC-families, and improved bounds for
+Frankl's conjecture}, \href{https://arxiv.org/abs/math/0702348}{arXiv:math/0702348}
+(2007).
 \bibitem{pulaj} J. Pulaj and K. Wood, \emph{Local configurations in
 union-closed families}, \href{https://doi.org/10.1080/10586458.2024.2410964}{Experimental Mathematics}, online 2024.
 \bibitem{shimizu} S. Shimizu, \emph{A Lean-verified proof of the empty-set-free
@@ -1411,5 +1712,8 @@ height-five case of Frankl's conjecture}, v0.4.1, unrefereed preprint,
 \bibitem{tian} C. Tian, \emph{Frankl's union-closed sets conjecture:
 height four and structural reductions at height five}, v1 manuscript,
 \href{https://arxiv.org/html/2608.25147v1}{arXiv:2608.25147} (2026).
+\bibitem{vaughan} T. P. Vaughan, \emph{Three-sets in a union-closed family},
+J. Combin. Math. Combin. Comput. 49 (2004), 73--84.
+\href{https://combinatorialpress.com/jcmcc-articles/volume-049/three-sets-in-a-union-closed-family/}{Journal record}.
 \end{thebibliography}
 \end{document}

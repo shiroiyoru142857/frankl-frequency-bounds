@@ -20,6 +20,10 @@ Section 9 shows that the 18-row balanced table has a union-closed realization an
 
 Section 10 gives a lower bound on the cost independent of the marked member. When the family has even size, the marks are equally frequent, one mark forces an occurrence of at least one of the two selected labels, and both selected labels have below-half frequency, Theorem 10.2 characterizes every successful cost-three choice. The only possible marked member is the intersection of all rows containing the four labels. Success requires matching deficiency three and zero repeated omissions. A 16-member example attains this bound. For the minimal-counterexample argument the full inequality of Theorem 7.5 also permits a cost of six at a five-element marked member. Corollary 10.4 excludes the case where a selected maximal external label occurs only in the full critical fiber when the surplus is at most two. The remaining branch still lacks a uniform bound on the cost.
 
+Section 11 gives two restrictions in the surplus-at-most-two branch. If covering the critical coordinates requires at least five generators, Theorem 11.2 gives cost at least seven for every selected pair and candidate, independently of candidate size. The proof counts distinct unions inside a maximal avoiding row. For each maximal external coordinate, Theorem 11.3 gives at least one more nonfull paired lower endpoint than full paired lower endpoints. At equality, all critical labels missed by the nonfull endpoints belong to one generator. Corollary 11.4 uses this to choose second marks with zero initial projection loss. Proposition 11.5 gives a sufficient count across several actual five-element candidates, including cases above the endpoint minimum. Whether every hypothetical smallest counterexample in this branch can be excluded remains open. [Section 11 in the paper](papers/prescribed_pair_frequencies.pdf#page=19)
+
+At four critical coordinates with generator-cover number four, the necessary small-cost conditions reduce the five-element search to at most four candidates for fixed protected mark and external pair, at most two for a fixed fifth coordinate. Corollary 11.6 uses Vaughan's bound on triples through a given point.
+
 Run the finite checks with Python 3.10 or later. They use only the standard library.
 
 ```sh
@@ -29,6 +33,7 @@ python checks/check_omissions.py
 python checks/check_selection.py
 python checks/check_external.py
 python checks/check_transfer_cost.py
+python checks/check_cover_endpoints.py
 ```
 
 The first check enumerates 19, 45, 115 and 309 upper sets at `b = 2, 3, 4, 5`. It also tests a Fano-plane exterior, equality examples with hidden coordinates, and two examples where the strict frequency margin fails. The second check tests 80 sharp examples and 144 further sampled families, including 766 checks of the coordinate switch. The general statements are proved in the manuscript.
@@ -40,6 +45,8 @@ The fourth check tests 6,984 admissible choices across all 2,039 separating full
 The fifth check verifies the 18-row realization directly. It tests the hitting-pair equivalence and the empty-trace omission bound on all 2,271 union-closed families of nonempty sets with full union on four coordinates, and tests the surplus classification on 28,553 abstract support tables and the single-external-row argument on 747 intersecting generator graphs.
 
 The sixth check tests the member-independent inequality 17,602 times, checks the one-auxiliary-coordinate projection identity 14,352 times, and independently computes 720 matchings in the complete-graph examples. The latter examples have zero full-fiber surplus and fail the large generator-cover assumption.
+
+The seventh check tests the counting steps on all 2,271 nonempty full-ground union-closed families of nonempty sets on four labeled coordinates. It checks 30,096 endpoint inequalities and 40,248 bounds for lifting a projected pair, including 7,512 projected pairs without a direct lift. It compares the aggregate bound with independently computed costs on 15 additional families. Separate examples attain the two generator-cover counts and illustrate the failure of five-element member existence when the frequency ordering is dropped.
 
 ## Height five and attribution
 
